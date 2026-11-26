@@ -269,6 +269,9 @@ code{font-family:var(--font-mono);background:var(--bg);padding:1px 5px;border-ra
 .questao-impressao p{margin:2px 0;font-size:.88rem;}
 .alt-impressao-marcada{font-weight:800;}
 .alt-impressao-correta{text-decoration:underline;}
+.rel-duplas-doc{background:#fff;color:#000;border:1px solid var(--borda);padding:24px;}
+.rel-duplas-pagina+.rel-duplas-pagina{margin-top:40px;border-top:2px dashed #bbb;padding-top:30px;}
+@media print{body.imprimindo-duplas *{visibility:hidden;}body.imprimindo-duplas .rel-duplas-doc,body.imprimindo-duplas .rel-duplas-doc *{visibility:visible;}body.imprimindo-duplas .rel-duplas-doc{position:absolute;top:0;left:0;width:100%;}.rel-duplas-doc{border:none;padding:0;}.rel-quebra{page-break-after:always;break-after:page;}.rel-duplas-pagina+.rel-duplas-pagina{border-top:none;margin-top:0;padding-top:0;}}
 .relatorio-turma-titulo{margin:22px 0 8px;font-size:1.05rem;}
 
 @media (max-width:640px){
@@ -1336,7 +1339,7 @@ async function imprimirAtividadeRespondida(turmaNome, nomeAluno, atividade, dado
   document.body.classList.add('imprimindo-relatorio');
   window.print();
 }
-window.addEventListener('afterprint', ()=>document.body.classList.remove('imprimindo-relatorio','imprimindo-notas','imprimindo-lista-alunos'));
+window.addEventListener('afterprint', ()=>document.body.classList.remove('imprimindo-relatorio','imprimindo-notas','imprimindo-lista-alunos','imprimindo-duplas'));
 
 /* ---- Visualização da atividade "como o aluno vê", acessada pelo professor — vem como gabarito já marcado ---- */
 function montarVisualizacaoAtividade(atividade){
@@ -4291,8 +4294,10 @@ function imprimirNotasTurma(){
 async function abrirTelaRelatorios(){
   document.getElementById('relatorio-conteudo').innerHTML = '';
   const lista = document.getElementById('lista-tipos-relatorio');
-  lista.innerHTML = '<button type="button" class="item-selecao" id="btn-relatorio-nascimento">Lista de turmas — espaço para data de nascimento</button>';
+  lista.innerHTML = '<button type="button" class="item-selecao" id="btn-relatorio-nascimento">Lista de turmas — espaço para data de nascimento</button>'+
+    '<button type="button" class="item-selecao" id="btn-relatorio-duplas">Atividade em dupla — relação de duplas e notas por turma</button>';
   document.getElementById('btn-relatorio-nascimento').addEventListener('click', gerarRelatorioNascimento);
+  document.getElementById('btn-relatorio-duplas').addEventListener('click', abrirRelatorioDuplas);
   mostrarTela('tela-professor-relatorios');
 }
 async function gerarRelatorioNascimento(){
@@ -5897,6 +5902,86 @@ function abrirPreviewEntregaProfessor(registro){
   const be = document.getElementById('btn-entregar-texto'); if (be) be.addEventListener('click', ()=>avisoPreview('entregar'));
   mostrarTela('tela-entrega-texto');
   window.scrollTo({top:0});
+}
+
+/* ===== RELATÓRIO: ATIVIDADE EM DUPLA — DUPLAS E NOTAS POR TURMA ===== */
+async function abrirRelatorioDuplas(){
+  const container = document.getElementById('relatorio-conteudo');
+  container.innerHTML = '<p class="vazio-msg">Carregando atividades em dupla…</p>';
+  const [registros, turmas] = await Promise.all([buscarAtividadesCadastradas(), buscarTurmasCadastradas()]);
+  const ativDupla = registros.filter(r=>r.tipoEspecial==='entrevista-dupla')
+    .sort((a,b)=>(b.criadaEm||0)-(a.criadaEm||0));
+  if (!ativDupla.length){ container.innerHTML = '<p class="vazio-msg">Nenhuma atividade em dupla cadastrada.</p>'; return; }
+  container.innerHTML =
+    '<div class="no-print" style="max-width:640px;">'+
+    '<div class="campo"><label for="rel-dupla-ativ">Atividade</label><select id="rel-dupla-ativ" class="select-turma">'+
+    ativDupla.map(r=>'<option value="'+r.id+'">'+escapeHTML(r.nomeAtividade||r.codigo)+' ('+r.codigo+')</option>').join('')+'</select></div>'+
+    '<div class="campo"><label>Turmas</label><div id="rel-dupla-turmas" class="lista-selecao" style="max-height:260px;"></div></div>'+
+    '<button type="button" class="botao botao-primario" id="rel-dupla-gerar">Gerar documento</button></div>'+
+    '<div id="rel-dupla-saida" style="margin-top:22px;"></div>';
+  const sel = document.getElementById('rel-dupla-ativ');
+  const renderTurmas = ()=>{
+    const reg = ativDupla.find(r=>r.id===sel.value);
+    const contagem = {};
+    Object.values(reg.duplas||{}).forEach(d=>{ const k = d.turmaId||d.turmaNome; contagem[k] = (contagem[k]||0)+1; });
+    const opcoes = turmas.filter(t=>contagem[t.id]||contagem[t.nome]).sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR'));
+    document.getElementById('rel-dupla-turmas').innerHTML = opcoes.length ? opcoes.map(t=>
+      '<label class="linha-checkbox"><input type="checkbox" value="'+t.id+'" checked><span>'+escapeHTML(t.nome)+' — '+(contagem[t.id]||contagem[t.nome])+' dupla(s)'+(t.arquivada?' (arquivada)':'')+'</span></label>').join('')
+      : '<p class="vazio-msg">Nenhuma dupla cadastrada nesta atividade.</p>';
+    document.getElementById('rel-dupla-saida').innerHTML = '';
+  };
+  sel.addEventListener('change', renderTurmas);
+  renderTurmas();
+  document.getElementById('rel-dupla-gerar').addEventListener('click', ()=>{
+    const reg = ativDupla.find(r=>r.id===sel.value);
+    const ids = Array.from(document.querySelectorAll('#rel-dupla-turmas input:checked')).map(c=>c.value);
+    gerarDocumentoDuplas(reg, turmas.filter(t=>ids.includes(t.id)).sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR')));
+  });
+}
+function formatarNotaDupla(v){
+  if (v==null || v==='' || isNaN(Number(v))) return 'Não avaliado(a)';
+  return (Math.round(Number(v)*100)/100).toLocaleString('pt-BR',{minimumFractionDigits:1, maximumFractionDigits:2});
+}
+function gerarDocumentoDuplas(reg, turmasSel){
+  const saida = document.getElementById('rel-dupla-saida');
+  if (!turmasSel.length){ saida.innerHTML = '<p class="erro-msg">Marque pelo menos uma turma.</p>'; return; }
+  const brasoes = (document.querySelector('#folha-impressao-atividade .brasoes-impressao')||{}).innerHTML || '';
+  const instituicao = (document.querySelector('#folha-impressao-atividade .nome-instituicao-impressao')||{}).textContent || '';
+  const hoje = new Date().toLocaleDateString('pt-BR');
+  const professor = (professorLogado && professorLogado.nome) || 'Claudio Dessa';
+  const valor = formatarNotaDupla(reg.valorTotal);
+  const titulo = reg.nomeAtividade || 'Atividade em dupla';
+  const paginas = turmasSel.map((t, idx)=>{
+    const duplas = Object.values(reg.duplas||{}).filter(d=>(d.turmaId===t.id) || (!d.turmaId && d.turmaNome===t.nome))
+      .sort((a,b)=>String(a.nome1).localeCompare(String(b.nome1),'pt-BR'));
+    const linhas = duplas.map((d,i)=>{
+      const n = String(i+1).padStart(2,'0');
+      const n1 = d.avaliacaoNome1 && d.avaliacaoNome1.notaTotal, n2 = d.avaliacaoNome2 && d.avaliacaoNome2.notaTotal;
+      return '<tr><td rowspan="2" style="text-align:center;font-weight:700;vertical-align:middle;">'+n+'</td><td>'+escapeHTML(d.nome1)+'</td><td style="text-align:center;">'+formatarNotaDupla(n1)+'</td></tr>'+
+             '<tr><td>'+escapeHTML(d.nome2)+'</td><td style="text-align:center;">'+formatarNotaDupla(n2)+'</td></tr>';
+    }).join('');
+    return '<div class="rel-duplas-pagina'+(idx<turmasSel.length-1?' rel-quebra':'')+'">'+
+      '<div class="brasoes-impressao">'+brasoes+'</div>'+
+      '<p class="nome-instituicao-impressao">'+escapeHTML(instituicao)+'</p>'+
+      '<table class="tabela-cabecalho-impressao">'+
+      '<tr><td style="width:65%;"><strong>DISCIPLINA:</strong> '+escapeHTML(t.disciplina||'—')+'</td><td><strong>TURMA:</strong> '+escapeHTML(t.nome)+'</td></tr>'+
+      '<tr><td><strong>PROFESSOR:</strong> '+escapeHTML(professor)+'</td><td><strong>TURNO:</strong> Noturno &nbsp;&nbsp; <strong>DATA:</strong> '+hoje+'</td></tr>'+
+      '</table>'+
+      '<h2 style="margin:16px 0 2px;font-size:1.1rem;text-align:center;text-transform:uppercase;">'+escapeHTML(titulo)+'</h2>'+
+      '<p style="margin:0 0 14px;font-size:.85rem;text-align:center;">Relação de duplas e notas · '+(reg.unidade==='2'?'2ª':'1ª')+' Unidade · Valor: '+valor+' ponto(s)</p>'+
+      (duplas.length ? '<table class="tabela-relatorio"><thead><tr><th style="width:70px;text-align:center;">Dupla</th><th>Estudante</th><th style="width:150px;text-align:center;">Nota (máx. '+valor+')</th></tr></thead><tbody>'+linhas+'</tbody></table>'
+        : '<p class="vazio-msg">Nenhuma dupla cadastrada nesta turma.</p>')+
+      '<p style="font-size:.85rem;margin:6px 0 0;">Total: '+duplas.length+' dupla(s) · '+(duplas.length*2)+' estudante(s).</p>'+
+      '<div style="margin-top:46px;text-align:center;font-size:.9rem;"><div style="border-top:1px solid #000;width:300px;margin:0 auto 4px;"></div>'+escapeHTML(professor)+'<br>Professor(a)</div>'+
+      '</div>';
+  }).join('');
+  saida.innerHTML =
+    '<div class="no-print" style="margin-bottom:16px;"><button type="button" class="botao botao-primario" id="rel-dupla-imprimir">🖨 Imprimir / salvar em PDF</button></div>'+
+    '<div class="rel-duplas-doc">'+paginas+'</div>';
+  document.getElementById('rel-dupla-imprimir').addEventListener('click', ()=>{
+    document.body.classList.add('imprimindo-duplas');
+    window.print();
+  });
 }
 
 /* ===== INICIALIZAÇÃO / ROTEAMENTO ===== */
