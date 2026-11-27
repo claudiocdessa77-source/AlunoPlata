@@ -352,6 +352,8 @@ code{font-family:var(--font-mono);background:var(--bg);padding:1px 5px;border-ra
 .questao-impressao p{margin:2px 0;font-size:.88rem;}
 .alt-impressao-marcada{font-weight:800;}
 .alt-impressao-correta{text-decoration:underline;}
+.tabela-assinatura td{height:30px;vertical-align:middle;}
+.tabela-assinatura .celula-assinatura{border-bottom:1px solid #000;}
 .rel-duplas-doc{background:#fff;color:#000;border:1px solid var(--borda);padding:24px;}
 .rel-duplas-pagina+.rel-duplas-pagina{margin-top:40px;border-top:2px dashed #bbb;padding-top:30px;}
 @media print{body.imprimindo-duplas *{visibility:hidden;}body.imprimindo-duplas .rel-duplas-doc,body.imprimindo-duplas .rel-duplas-doc *{visibility:visible;}body.imprimindo-duplas .rel-duplas-doc{position:absolute;top:0;left:0;width:100%;}.rel-duplas-doc{border:none;padding:0;}.rel-quebra{page-break-after:always;break-after:page;}.rel-duplas-pagina+.rel-duplas-pagina{border-top:none;margin-top:0;padding-top:0;}}
@@ -4502,9 +4504,11 @@ async function abrirTelaRelatorios(){
   document.getElementById('relatorio-conteudo').innerHTML = '';
   const lista = document.getElementById('lista-tipos-relatorio');
   lista.innerHTML = '<button type="button" class="item-selecao" id="btn-relatorio-nascimento">Lista de turmas — espaço para data de nascimento</button>'+
-    '<button type="button" class="item-selecao" id="btn-relatorio-duplas">Atividade em dupla — relação de duplas e notas por turma</button>';
+    '<button type="button" class="item-selecao" id="btn-relatorio-duplas">Atividade em dupla — relação de duplas e notas por turma</button>'+
+    '<button type="button" class="item-selecao" id="btn-relatorio-assinatura">Lista de assinatura da prova — comprovação de realização (por turma e data)</button>';
   document.getElementById('btn-relatorio-nascimento').addEventListener('click', gerarRelatorioNascimento);
   document.getElementById('btn-relatorio-duplas').addEventListener('click', abrirRelatorioDuplas);
+  document.getElementById('btn-relatorio-assinatura').addEventListener('click', abrirRelatorioAssinaturaProva);
   mostrarTela('tela-professor-relatorios');
 }
 async function gerarRelatorioNascimento(){
@@ -7039,6 +7043,108 @@ function abrirDetalheMonitorAluno(chave){
     (eventos.length ? '<table class="tabela-alunos"><thead><tr><th>Hora</th><th>O que aconteceu</th></tr></thead><tbody>'+
       eventos.map(ev=>'<tr'+(ev.tipo==='saiu'?' style="background:#FCEAE8;"':'')+'><td>'+hora(ev.em)+'</td><td><strong>'+(rot[ev.tipo]||ev.tipo)+'</strong>'+(ev.motivo?' — '+escapeHTML(ev.motivo):'')+'</td></tr>').join('')+'</tbody></table>' : '')+
     '<p style="font-size:.8rem;color:var(--ink-suave);margin:12px 0 0;">"Saiu da tela" é registrado quando o aluno troca de aba ou de aplicativo, minimiza o navegador, clica fora da janela ou volta para a lista sem enviar — e fica fora por mais de 1,5 segundo. É um indício para você verificar, não uma prova de cola: uma ligação ou notificação também tira o aluno da tela.</p>');
+}
+
+/* ===== RELATÓRIO: LISTA DE ASSINATURA DA PROVA (por turma, com data) ===== */
+async function abrirRelatorioAssinaturaProva(){
+  const container = document.getElementById('relatorio-conteudo');
+  container.innerHTML = '<p class="vazio-msg">Carregando turmas…</p>';
+  const [turmas, registros] = await Promise.all([buscarTurmasCadastradas(), buscarAtividadesCadastradas()]);
+  const ativas = turmas.filter(t=>!t.arquivada).sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR'));
+  const provas = registros.filter(r=>r.tipoEspecial==='prova').sort((a,b)=>(b.criadaEm||0)-(a.criadaEm||0));
+  const p2 = n=>String(n).padStart(2,'0'); const d = new Date();
+  const hojeIso = d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+  if (!ativas.length){ container.innerHTML = '<p class="vazio-msg">Nenhuma turma ativa cadastrada.</p>'; return; }
+  container.innerHTML =
+    '<div class="no-print" style="max-width:680px;">'+
+    '<div class="admin-form">'+
+    '<div class="campo"><label for="rel-ass-data">Data da prova</label><input type="date" id="rel-ass-data" value="'+hojeIso+'"></div>'+
+    '<div class="campo"><label for="rel-ass-prova">Avaliação</label><select id="rel-ass-prova" class="select-turma">'+
+      provas.map(r=>'<option value="'+r.id+'">'+escapeHTML(r.nomeAtividade||r.codigo)+'</option>').join('')+
+      '<option value="__outra">Outra (digitar o nome)</option></select></div>'+
+    '</div>'+
+    '<div class="campo" id="rel-ass-outra-wrap"'+(provas.length?' hidden':'')+'><label for="rel-ass-outra">Nome da avaliação</label><input type="text" id="rel-ass-outra" placeholder="Ex.: Avaliação da 2ª Unidade — Gestão de Pessoas"></div>'+
+    '<div class="campo"><label>Turmas (uma folha por turma)</label><div id="rel-ass-turmas" class="lista-selecao" style="max-height:240px;">'+
+      ativas.map(t=>'<label class="linha-checkbox"><input type="checkbox" value="'+t.id+'"><span>'+escapeHTML(t.nome)+' — '+Object.values(t.alunos||{}).filter(a=>a&&!a.especial&&!a.inabilitado).length+' aluno(s)</span></label>').join('')+'</div></div>'+
+    '<label class="admin-check"><input type="checkbox" id="rel-ass-abandono"> Incluir alunos marcados como "abandonou"</label>'+
+    '<label class="admin-check"><input type="checkbox" id="rel-ass-enviou"> Acrescentar coluna "Enviou na plataforma" (conferência com a prova digital)</label>'+
+    '<button type="button" class="botao botao-primario" id="rel-ass-gerar">Gerar lista de assinatura</button></div>'+
+    '<div id="rel-ass-saida" style="margin-top:22px;"></div>';
+  const selProva = document.getElementById('rel-ass-prova');
+  const marcarTurmasDaProva = ()=>{
+    const r = provas.find(x=>x.id===selProva.value);
+    document.getElementById('rel-ass-outra-wrap').hidden = selProva.value!=='__outra';
+    document.querySelectorAll('#rel-ass-turmas input').forEach(cb=>{ cb.checked = !!(r && r.turmasIds && r.turmasIds[cb.value]); });
+    document.getElementById('rel-ass-enviou').disabled = !r;
+    if (!r) document.getElementById('rel-ass-enviou').checked = false;
+  };
+  selProva.addEventListener('change', marcarTurmasDaProva);
+  marcarTurmasDaProva();
+  document.getElementById('rel-ass-gerar').addEventListener('click', async ()=>{
+    const saida = document.getElementById('rel-ass-saida');
+    const ids = Array.from(document.querySelectorAll('#rel-ass-turmas input:checked')).map(c=>c.value);
+    const dataVal = document.getElementById('rel-ass-data').value;
+    const prova = provas.find(x=>x.id===selProva.value) || null;
+    const nomeAval = prova ? (prova.nomeAtividade||prova.codigo) : document.getElementById('rel-ass-outra').value.trim();
+    if (!ids.length){ saida.innerHTML = '<p class="erro-msg">Marque pelo menos uma turma.</p>'; return; }
+    if (!dataVal){ saida.innerHTML = '<p class="erro-msg">Informe a data da prova.</p>'; return; }
+    if (!nomeAval){ saida.innerHTML = '<p class="erro-msg">Informe o nome da avaliação.</p>'; return; }
+    const [ano, mes, dia] = dataVal.split('-');
+    const comEnvio = document.getElementById('rel-ass-enviou').checked && prova;
+    const envios = {};
+    if (comEnvio){
+      await Promise.all(ids.map(async id=>{
+        const t = ativas.find(x=>x.id===id);
+        envios[id] = (await db.ref('turmas/'+turmaSlug(t.nome)+'/atividades/'+prova.codigo+'/alunos').once('value')).val() || {};
+      }));
+    }
+    gerarDocumentoAssinatura({
+      turmas: ativas.filter(t=>ids.includes(t.id)), data: dia+'/'+mes+'/'+ano, nomeAval, prova,
+      incluirAbandono: document.getElementById('rel-ass-abandono').checked, comEnvio, envios
+    });
+  });
+}
+function gerarDocumentoAssinatura(o){
+  const saida = document.getElementById('rel-ass-saida');
+  const brasoes = (document.querySelector('#folha-impressao-atividade .brasoes-impressao')||{}).innerHTML || '';
+  const instituicao = (document.querySelector('#folha-impressao-atividade .nome-instituicao-impressao')||{}).textContent || '';
+  const professor = (professorLogado && professorLogado.nome) || 'Claudio Dessa';
+  const paginas = o.turmas.map((t, idx)=>{
+    const alunos = Object.values(t.alunos||{}).filter(a=>a && !a.especial && a.nome && (o.incluirAbandono || !a.inabilitado))
+      .sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR'));
+    const env = o.envios[t.id] || {};
+    const linhas = alunos.map((a,i)=>{
+      const s = env[turmaSlug(a.nome)];
+      return '<tr><td style="text-align:center;">'+String(i+1).padStart(2,'0')+'</td>'+
+        '<td>'+escapeHTML(a.nome)+(a.inabilitado?' <em style="font-size:.75em;">(abandonou)</em>':'')+'</td>'+
+        (o.comEnvio?'<td style="text-align:center;font-size:.8em;">'+(s&&s.enviadoEm?'Sim — '+new Date(s.enviadoEm).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'—')+'</td>':'')+
+        '<td class="celula-assinatura">&nbsp;</td></tr>';
+    }).join('');
+    const disciplina = (o.prova && o.prova.disciplina) || t.disciplina || '—';
+    return '<div class="rel-duplas-pagina'+(idx<o.turmas.length-1?' rel-quebra':'')+'">'+
+      '<div class="brasoes-impressao">'+brasoes+'</div>'+
+      '<p class="nome-instituicao-impressao">'+escapeHTML(instituicao)+'</p>'+
+      '<table class="tabela-cabecalho-impressao">'+
+      '<tr><td style="width:65%;"><strong>DISCIPLINA:</strong> '+escapeHTML(disciplina)+'</td><td><strong>TURMA:</strong> '+escapeHTML(t.nome)+'</td></tr>'+
+      '<tr><td><strong>PROFESSOR:</strong> '+escapeHTML(professor)+'</td><td><strong>TURNO:</strong> Noturno &nbsp;&nbsp; <strong>DATA:</strong> '+o.data+'</td></tr>'+
+      '</table>'+
+      '<h2 style="margin:16px 0 2px;font-size:1.05rem;text-align:center;text-transform:uppercase;">Lista de assinatura — aplicação de avaliação</h2>'+
+      '<p style="margin:0 0 14px;font-size:.9rem;text-align:center;"><strong>'+escapeHTML(o.nomeAval)+'</strong> · realizada em '+o.data+'</p>'+
+      (alunos.length ? '<table class="tabela-relatorio tabela-assinatura"><thead><tr><th style="width:44px;text-align:center;">Nº</th><th style="width:'+(o.comEnvio?'40%':'46%')+';">Nome do(a) estudante</th>'+
+        (o.comEnvio?'<th style="width:15%;text-align:center;">Enviou na plataforma</th>':'')+'<th>Assinatura</th></tr></thead><tbody>'+linhas+'</tbody></table>'
+        : '<p class="vazio-msg">Nenhum aluno cadastrado nesta turma.</p>')+
+      '<p style="font-size:.85rem;margin:10px 0 0;">Total de estudantes: '+alunos.length+' &nbsp;·&nbsp; Presentes: ______ &nbsp;·&nbsp; Ausentes: ______</p>'+
+      '<p style="font-size:.85rem;margin:14px 0 0;text-align:justify;">Declaro, para os devidos fins, que os estudantes que assinaram esta lista realizaram a avaliação acima identificada na data indicada, sob minha aplicação.</p>'+
+      '<div style="margin-top:42px;text-align:center;font-size:.9rem;"><div style="border-top:1px solid #000;width:300px;margin:0 auto 4px;"></div>'+escapeHTML(professor)+'<br>Professor(a) aplicador(a)</div>'+
+      '</div>';
+  }).join('');
+  saida.innerHTML =
+    '<div class="no-print" style="margin-bottom:16px;"><button type="button" class="botao botao-primario" id="rel-ass-imprimir">🖨 Imprimir / salvar em PDF</button></div>'+
+    '<div class="rel-duplas-doc">'+paginas+'</div>';
+  document.getElementById('rel-ass-imprimir').addEventListener('click', ()=>{
+    document.body.classList.add('imprimindo-duplas');
+    window.print();
+  });
 }
 
 /* ===== INICIALIZAÇÃO / ROTEAMENTO ===== */
