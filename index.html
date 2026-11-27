@@ -142,6 +142,89 @@ footer{margin-top:36px;font-size:.8rem;color:var(--ink-suave);text-align:center;
 .stat-alerta{background:#FBF3E6;color:var(--folder-escuro);font-weight:800;}
 .stat-card-ativo{outline:3px solid var(--ink);outline-offset:1px;}
 .contagem-entregas{display:contents;}
+/* ---- prova digital ---- */
+.prova-questao{background:#fff;border:1.5px solid var(--ink);border-radius:12px;padding:18px 18px 14px;margin:0 0 16px;scroll-margin-top:90px;}
+.prova-q-titulo{margin:0 0 10px;font-size:1rem;display:flex;flex-wrap:wrap;align-items:center;gap:6px;}
+.prova-q-num{background:var(--ink);color:#fff;border-radius:6px;padding:2px 9px;font-size:.82rem;text-transform:uppercase;letter-spacing:.03em;}
+.prova-q-status{margin-left:auto;}
+.prova-enunciado{white-space:pre-line;line-height:1.55;margin:0 0 12px;}
+.prova-pergunta{font-weight:800;line-height:1.5;margin:12px 0;}
+.prova-imagem{display:block;width:100%;padding:0;border:1px solid var(--borda);border-radius:10px;overflow:hidden;background:#fff;cursor:zoom-in;margin:0 0 10px;}
+.prova-imagem img{display:block;width:100%;height:auto;}
+.prova-opcoes{display:flex;flex-direction:column;gap:8px;}
+.prova-opcao{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border:1.5px solid var(--borda);border-radius:10px;cursor:pointer;line-height:1.45;background:#fff;}
+.prova-opcao:hover{border-color:var(--ink);}
+.prova-opcao.marcada{border-color:var(--ink);background:#F0EDE4;box-shadow:inset 4px 0 0 var(--ink);}
+.prova-opcao input{position:absolute;opacity:0;width:1px;height:1px;}
+.prova-opcao input:focus-visible + .prova-letra{outline:3px solid var(--folder-escuro);outline-offset:2px;}
+.prova-letra{flex:0 0 28px;height:28px;border-radius:50%;border:1.5px solid var(--ink);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem;}
+.prova-opcao.marcada .prova-letra{background:var(--ink);color:#fff;}
+.prova-assoc{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.prova-coluna-titulo{font-weight:800;font-size:.8rem;text-transform:uppercase;letter-spacing:.03em;color:var(--ink-suave);margin:0 0 8px;}
+.prova-desc{margin:0 0 8px;line-height:1.45;font-size:.92rem;}
+.prova-item-assoc{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1.5px solid var(--borda);border-radius:10px;margin-bottom:8px;font-weight:700;}
+.prova-item-assoc select,.prova-lacuna{font:inherit;font-weight:800;padding:7px 8px;border:1.5px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink);}
+.prova-lacuna{margin:0 6px;max-width:100%;}
+.prova-banco{line-height:2;margin:0 0 10px;}
+.prova-termo{display:inline-block;border:1.5px dashed var(--ink);border-radius:14px;padding:1px 10px;margin:2px 2px;font-size:.88rem;}
+.prova-frase{line-height:1.9;margin:0 0 12px;}
+.prova-progresso{position:sticky;top:0;z-index:5;background:var(--papel);padding:10px 0 8px;margin:0 0 14px;border-bottom:1px solid var(--borda);}
+.prova-progresso-barra{height:8px;border-radius:6px;background:var(--borda);overflow:hidden;}
+.prova-progresso-barra span{display:block;height:100%;background:var(--verde);transition:width .25s;}
+.prova-progresso-txt{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:.82rem;margin-top:6px;}
+.prova-nav{display:inline-flex;gap:4px;flex-wrap:wrap;}
+.prova-nav-btn{width:28px;height:28px;border-radius:6px;border:1.5px solid var(--ink);background:#fff;font-weight:800;cursor:pointer;font-family:inherit;}
+.prova-nav-btn.ok{background:var(--verde);border-color:var(--verde);color:#fff;}
+.prova-instrucoes{border:1.5px solid var(--borda);border-radius:10px;padding:10px 14px;margin:0 0 12px;background:#fff;}
+.prova-instrucoes summary{font-weight:800;cursor:pointer;}
+.prova-instrucoes p{white-space:pre-line;line-height:1.55;margin:8px 0 0;font-size:.9rem;}
+.prova-rodape-envio{margin-top:6px;padding:16px;border:1.5px solid var(--ink);border-radius:12px;background:var(--bg);}
+.prova-acerto-questoes{display:flex;flex-wrap:wrap;gap:6px;}
+.item-prova{border:2px solid var(--vermelho);background:#FFF8F6;}
+/* ---- monitor da prova ---- */
+.monitor-topo{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end;margin:16px 0 14px;}
+.monitor-topo .campo{margin:0;min-width:220px;}
+.monitor-legenda{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.78rem;color:var(--ink-suave);margin:0 0 14px;}
+.monitor-legenda span{display:inline-flex;align-items:center;gap:6px;}
+.monitor-luz{display:inline-block;width:16px;height:16px;border-radius:50%;flex:0 0 16px;border:2px solid rgba(0,0,0,.25);}
+.luz-vermelho{background:#E5322D;box-shadow:0 0 10px 3px rgba(229,50,45,.7);}
+.luz-amarelo{background:#F2C230;box-shadow:0 0 8px 2px rgba(242,194,48,.6);}
+.luz-laranja{background:#F07F1E;box-shadow:0 0 8px 2px rgba(240,127,30,.55);}
+.luz-verde{background:#2BB24C;box-shadow:0 0 8px 2px rgba(43,178,76,.55);}
+.luz-azul{background:#3B7DD8;}
+.luz-azul-alerta{background:#3B7DD8;box-shadow:0 0 0 3px #F07F1E;}
+.luz-cinza{background:#C9C4B8;box-shadow:none;}
+.monitor-luz.piscando{animation:luzPisca .8s steps(2,start) infinite;}
+.monitor-luz.pulsando{animation:luzPulsa 2.2s ease-in-out infinite;}
+@keyframes luzPisca{to{visibility:hidden;}}
+@keyframes luzPulsa{0%,100%{opacity:1;}50%{opacity:.55;}}
+@media (prefers-reduced-motion:reduce){.monitor-luz.piscando,.monitor-luz.pulsando{animation:none;}}
+.monitor-card{position:relative;padding-top:30px;}
+.monitor-card .monitor-luz{position:absolute;top:10px;left:12px;}
+.monitor-card-alerta{border-color:#E5322D !important;background:#FDECEA !important;}
+.monitor-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;margin-top:16px;align-items:start;}
+.monitor-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;}
+.monitor-aluno{display:flex;gap:10px;align-items:flex-start;text-align:left;padding:12px;border:1.5px solid var(--borda);border-radius:10px;background:#fff;cursor:pointer;font:inherit;color:var(--ink);}
+.monitor-aluno:hover{border-color:var(--ink);}
+.monitor-aluno .monitor-luz{margin-top:3px;}
+.monitor-aluno.situ-fora{border:2px solid #E5322D;background:#FDECEA;}
+.monitor-aluno.situ-sem-sinal{border-color:#F2C230;background:#FFF9E3;}
+.monitor-aluno.situ-suspeito,.monitor-aluno.situ-enviou-suspeito{border-color:#F07F1E;}
+.monitor-aluno.situ-nao{opacity:.7;}
+.monitor-aluno-info{display:flex;flex-direction:column;gap:2px;min-width:0;}
+.monitor-aluno-info strong{font-size:.92rem;}
+.monitor-aluno-status{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.03em;color:var(--ink-suave);}
+.situ-fora .monitor-aluno-status{color:#C62820;}
+.monitor-aluno-linha{font-size:.8rem;}
+.monitor-saidas{color:#C25E0A;font-weight:800;}
+.monitor-alertas{border:1.5px solid var(--ink);border-radius:12px;padding:12px;background:#fff;max-height:70vh;overflow-y:auto;position:sticky;top:10px;}
+.monitor-alertas h3{margin:0 0 8px;font-size:.85rem;text-transform:uppercase;letter-spacing:.04em;}
+.monitor-alerta{display:block;width:100%;text-align:left;border:none;border-bottom:1px solid var(--borda);background:none;padding:7px 2px;font:inherit;font-size:.8rem;cursor:pointer;color:var(--ink);}
+.monitor-alerta span{font-family:var(--font-mono);color:var(--ink-suave);}
+.monitor-alerta.grave strong{color:#C62820;}
+@media (max-width:860px){.monitor-layout{grid-template-columns:1fr;}.monitor-alertas{position:static;max-height:none;}}
+.item-prova .item-atividade-alvo::before{content:"📝 ";}
+@media (max-width:600px){.prova-assoc{grid-template-columns:1fr;}.prova-questao{padding:14px 12px 10px;}}
 .aviso-preview{background:#FBF3E6;border-color:var(--folder-escuro);color:var(--ink);}
 .botao-material-apoio{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:2px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink);font-family:inherit;font-weight:800;font-size:.85rem;cursor:pointer;box-shadow:2px 2px 0 var(--ink);}
 .botao-material-apoio:hover{background:#F0EDE4;}
@@ -458,6 +541,48 @@ code{font-family:var(--font-mono);background:var(--bg);padding:1px 5px;border-ra
   </div>
 </section>
 
+<!-- ===== TELA: MONITOR DA PROVA (professor) ===== -->
+<section id="tela-monitor-prova" class="tela">
+  <div class="pagina-larga">
+    <div class="aba-processo">Plataforma de Atividade dos Alunos - Painel do Professor</div>
+    <div class="cabecalho">
+      <button class="botao-home-canto" id="btn-voltar-monitor" type="button" aria-label="Início"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg></button>
+      <div class="painel-topo-acoes"><div>
+        <h1 style="margin:0;">Monitor da prova</h1>
+        <p class="subtitulo" style="margin:4px 0 0;">acompanhamento ao vivo · atualiza sozinho</p>
+      </div></div>
+      <div class="monitor-topo">
+        <div class="campo"><label for="monitor-prova-sel">Prova</label><select id="monitor-prova-sel" class="select-turma"></select></div>
+        <div class="campo"><label for="monitor-turma-sel">Turma</label><select id="monitor-turma-sel" class="select-turma"></select></div>
+        <label class="admin-check" style="margin:0 0 10px;"><input type="checkbox" id="monitor-som"> 🔔 Alerta sonoro quando alguém sair da tela</label>
+      </div>
+      <div class="monitor-legenda">
+        <span><i class="monitor-luz luz-vermelho"></i>fora da tela agora</span>
+        <span><i class="monitor-luz luz-amarelo"></i>sem sinal</span>
+        <span><i class="monitor-luz luz-laranja"></i>na prova, mas já saiu da tela</span>
+        <span><i class="monitor-luz luz-verde"></i>na prova</span>
+        <span><i class="monitor-luz luz-azul"></i>enviou</span>
+        <span><i class="monitor-luz luz-cinza"></i>não abriu</span>
+      </div>
+      <div id="monitor-corpo"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TELA: PROVA DIGITAL ===== -->
+<section id="tela-prova" class="tela">
+  <div class="pagina">
+    <div class="aba-processo">Prova</div>
+    <header class="cabecalho">
+      <button class="botao-voltar-canto" id="btn-voltar-prova" type="button" aria-label="Voltar">←</button>
+      <h1 id="titulo-prova"></h1>
+      <p class="subtitulo" id="subtitulo-prova"></p>
+    </header>
+    <main id="area-prova"></main>
+    <footer>Centro Estadual de Educação Profissional em Logística e Transporte Luiz Pinto de Carvalho</footer>
+  </div>
+</section>
+
 <!-- ===== TELA: ENTREGA DE TEXTO (PESQUISA) ===== -->
 <section id="tela-entrega-texto" class="tela">
   <div class="pagina">
@@ -516,6 +641,7 @@ code{font-family:var(--font-mono);background:var(--bg);padding:1px 5px;border-ra
           <button class="botao botao-secundario botao-pequeno" id="btn-modulo-atividades">Atividades</button>
           <button class="botao botao-secundario botao-pequeno" id="btn-modulo-notas">Notas</button>
           <button class="botao botao-secundario botao-pequeno" id="btn-modulo-relatorios">Relatórios</button>
+          <button class="botao botao-primario botao-pequeno" id="btn-modulo-monitor">📡 Monitor de prova</button>
           <button class="botao botao-secundario botao-pequeno" id="btn-gerenciar-senhas">Senhas dos alunos</button>
           <button class="botao botao-primario botao-pequeno" id="btn-modulo-admin" hidden>Professores (Admin)</button>
           <button class="botao botao-secundario botao-pequeno" id="btn-sair-professor">Sair</button>
@@ -1185,6 +1311,7 @@ function parsearAtividadeHTML(texto){
   const subtitulo = pegarTexto(raiz, 'subtitulo');
   const caso = pegarTexto(raiz, 'caso');
   const tipoRaiz = String(raiz.getAttribute('tipo')||'').trim().toLowerCase();
+  if (tipoRaiz === 'prova') return parsearProvaDoHTML(raiz, titulo, subtitulo);
   if (['pesquisa','entrega','entrega-texto','trabalho'].includes(tipoRaiz)){
     const instrucoes = pegarTexto(raiz, 'instrucoes') || caso;
     if (!instrucoes) throw new Error('Na atividade de pesquisa, falta a tag <instrucoes>...</instrucoes> com o que o aluno deve escrever.');
@@ -1262,7 +1389,7 @@ function turmaSlug(nome){
     .replace(/\s+/g,'-').replace(/-+/g,'-').replace(/^-|-$/g,'') || 'x';
 }
 function itensAtividade(atividade){
-  if (atividade.tipoEspecial === 'entrevista-dupla' || atividade.tipo === 'entrega-texto') return [];
+  if (atividade.tipoEspecial === 'entrevista-dupla' || atividade.tipo === 'entrega-texto' || atividade.tipo === 'prova') return [];
   if (atividade.tipo === 'multipla-escolha') return atividade.perguntas.filter(p=>p.tipo!=='discursiva').map(p=>({num:p.numero, correta:p.correta}));
   return atividade.historias.map(h=>({num:h.num, correta:h.pensadorId}));
 }
@@ -1899,6 +2026,16 @@ async function restaurarAtividadesAnteriores(){
 }
 
 function construirAtividadeEfetiva(registro){
+  if (registro.tipoEspecial === 'prova'){
+    return {
+      tipoEspecial:'prova', tipo:'prova', titulo:registro.nomeAtividade||'Prova', nomeAtividade:registro.nomeAtividade||'',
+      subtitulo:'prova', instrucao:registro.instrucoes||'', perguntas:[],
+      codigo:registro.codigo, numero:registro.numero, valorTotal:registro.valorTotal, unidade:registro.unidade||'1',
+      id:registro.id, turmasIds:registro.turmasIds||{}, ativa:registro.ativa!==false, disciplina:registro.disciplina||'',
+      dataAtividade:registro.codigo.slice(7,15), provaConteudoId:registro.provaConteudoId||null, resumo:registro.resumo||{},
+      materialApoio: registro.materialApoio || null
+    };
+  }
   if (registro.tipoEspecial === 'entrega-texto'){
     return {
       tipoEspecial:'entrega-texto', tipo:'entrega-texto',
@@ -2069,7 +2206,8 @@ async function mostrarEscolhaAtividade(){
   try{
     const registros = await buscarAtividadesCadastradas();
     const disponiveis = registros.filter(r=>r.ativa!==false && r.tipoEspecial!=='entrevista-dupla' && r.turmasIds && turmaEscolhidaTemp.id && r.turmasIds[turmaEscolhidaTemp.id] && atividadeServeParaDisciplinaEscolhida(r));
-    atividadesDisponiveisTemp = disponiveis.map(construirAtividadeEfetiva).filter(Boolean);
+    atividadesDisponiveisTemp = disponiveis.map(construirAtividadeEfetiva).filter(Boolean)
+      .sort((x,y)=>(y.tipo==='prova')-(x.tipo==='prova'));
     if (!atividadesDisponiveisTemp.length){
       erro.hidden=false; erro.textContent='Nenhuma atividade disponível para esta turma no momento.'; lista.innerHTML='';
     } else {
@@ -2078,7 +2216,11 @@ async function mostrarEscolhaAtividade(){
       for (const a of atividadesDisponiveisTemp){
         let badge = '';
         let podeImprimir = false;
-        if (identificado && a.tipo==='entrega-texto'){
+        if (identificado && a.tipo==='prova'){
+          badge = await badgeProvaHtml(turmaKey, a, chave);
+        } else if (a.tipo==='prova'){
+          badge = '<span class="badge-pendente" style="background:var(--vermelho);">Prova</span>';
+        } else if (identificado && a.tipo==='entrega-texto'){
           badge = await badgeEntregaTextoHtml(turmaKey, a, chave);
         } else if (a.tipo==='entrega-texto'){
           badge = '<span class="badge-pendente">Pesquisa'+(a.prazoEm?' · prazo '+formatarData(a.prazoEm):'')+'</span>';
@@ -2097,7 +2239,7 @@ async function mostrarEscolhaAtividade(){
         }
         const alvo = '<span class="item-atividade-alvo" data-codigo="'+a.codigo+'">'+escapeHTML(a.titulo)+' <span class="codigo-atividade">'+a.codigo+'</span></span>';
         const imprimirBtn = podeImprimir ? '<button type="button" class="botao-texto" data-imprimir="'+a.codigo+'">Imprimir</button>' : '';
-        linhas.push('<div class="item-selecao item-atividade">'+alvo+badge+botaoMaterialAlunoHtml(a)+imprimirBtn+'</div>');
+        linhas.push('<div class="item-selecao item-atividade'+(a.tipo==='prova'?' item-prova':'')+'">'+alvo+badge+botaoMaterialAlunoHtml(a)+imprimirBtn+'</div>');
       }
       lista.innerHTML = linhas.join('');
       ligarBotoesMaterialAluno(lista);
@@ -2311,6 +2453,7 @@ async function atualizarBotaoMediaAluno(){
 
 async function entrarNaAtividade(){
   if (atividadeAtual && atividadeAtual.tipo==='entrega-texto'){ await abrirEntregaTexto(); return; }
+  if (atividadeAtual && atividadeAtual.tipo==='prova'){ await abrirProvaAluno(); return; }
   mostrarTela('tela-carregando');
   const chave = turmaSlug(identidade.nome);
   aplicarTextoAtividade();
@@ -2357,6 +2500,11 @@ async function renderizarOutrasAtividades(idContainer){
   const chave = turmaSlug(identidade.nome);
   const linhas = [];
   for (const a of outras){
+    if (a.tipo==='prova'){
+      const b = await badgeProvaHtml(identidade.turmaKey, a, chave);
+      linhas.push('<div class="item-selecao item-atividade item-prova"><span class="item-atividade-alvo" data-codigo="'+a.codigo+'">'+escapeHTML(a.titulo)+'</span>'+b+'</div>');
+      continue;
+    }
     if (a.tipo==='entrega-texto'){
       const b = await badgeEntregaTextoHtml(identidade.turmaKey, a, chave);
       linhas.push('<div class="item-selecao item-atividade"><span class="item-atividade-alvo" data-codigo="'+a.codigo+'">'+escapeHTML(a.titulo)+'</span>'+b+'</div>');
@@ -2663,7 +2811,7 @@ async function entrarProfessor(){
   mostrarTela('tela-carregando');
   await carregarConteudosCadastrados();
   const registros = await buscarAtividadesCadastradas();
-  atividadesEfetivasProf = registros.map(construirAtividadeEfetiva).filter(a=>a && a.tipo!=='entrega-texto');
+  atividadesEfetivasProf = registros.map(construirAtividadeEfetiva).filter(a=>a && a.tipo!=='entrega-texto' && a.tipo!=='prova');
   popularSeletorAtividade(false);
   mostrarTela('tela-professor-painel');
   if (!atividadeSelecionadaProf){ document.getElementById('stats-gerais').innerHTML=''; document.getElementById('turmas-lista').innerHTML='<p class="vazio-msg">Cadastre uma atividade no módulo Atividades para começar.</p>'; }
@@ -3168,6 +3316,18 @@ document.getElementById('entrega-toggle').addEventListener('click', ()=>{
   document.getElementById('entrega-seta').textContent = corpo.hidden ? '▸' : '▾';
 });
 document.getElementById('btn-cadastrar-entrega').addEventListener('click', cadastrarEntregaTexto);
+document.getElementById('btn-modulo-monitor').addEventListener('click', ()=>abrirMonitorProva(null));
+document.getElementById('btn-voltar-monitor').addEventListener('click', ()=>{ pararMonitorProfessor(); mostrarTela('tela-professor-painel'); });
+document.getElementById('monitor-som').addEventListener('change', (e)=>{ if (monitorProf) monitorProf.som = e.target.checked; if (e.target.checked) bipAlertaMonitor(); });
+document.getElementById('btn-voltar-prova').addEventListener('click', async ()=>{
+  if (provaEstado && provaEstado.preview){ provaEstado = null; mostrarTela('tela-professor-atividades'); return; }
+  if (provaEstado && !provaEstado.enviada){
+    clearTimeout(timerAutosaveProva); await salvarRascunhoProva();
+    pararMonitorProva('saiu', 'voltou para a lista de atividades sem enviar');
+  }
+  provaEstado = null;
+  await mostrarEscolhaAtividade();
+});
 document.getElementById('btn-voltar-entrega').addEventListener('click', async ()=>{
   if (entregaAtualEstado && entregaAtualEstado.preview){
     entregaAtualEstado = null;
@@ -3277,7 +3437,7 @@ async function irParaVerDetalhes(registro, turmaKey){
   fecharModal();
   mostrarTela('tela-carregando');
   const registros = await buscarAtividadesCadastradas();
-  atividadesEfetivasProf = registros.map(construirAtividadeEfetiva).filter(a=>a && a.tipo!=='entrega-texto');
+  atividadesEfetivasProf = registros.map(construirAtividadeEfetiva).filter(a=>a && a.tipo!=='entrega-texto' && a.tipo!=='prova');
   modoTodasAtividades = false;
   atividadeSelecionadaProf = efetiva;
   popularSeletorAtividade(true);
@@ -3669,6 +3829,7 @@ function renderListaAtividadesCadastro(){
   const lista = document.getElementById('lista-atividades-cadastro');
   if (!atividadesCacheModulo.length){ lista.innerHTML='<p class="vazio-msg">Nenhuma atividade cadastrada ainda.</p>'; return; }
   lista.innerHTML = atividadesCacheModulo.map(a=>{
+    if (a.tipoEspecial === 'prova') return cardProvaHtml(a);
     if (a.tipoEspecial === 'entrega-texto') return cardEntregaTextoHtml(a);
     if (a.tipoEspecial === 'entrevista-dupla'){
       const nomesTurmasDupla = Object.keys(a.turmasIds||{})
@@ -3717,6 +3878,7 @@ function renderListaAtividadesCadastro(){
     if (registro) abrirMaterialApoio(registro.materialApoio, registro.nomeAtividade||registro.codigo);
   }));
   ligarCardsEntregaTexto(lista);
+  ligarCardsProva(lista);
   lista.querySelectorAll('[data-acao="gerenciar-duplas"]').forEach(b=>b.addEventListener('click', (e)=>{
     const id = e.target.closest('.turma-card').dataset.ativId;
     const registro = atividadesCacheModulo.find(a=>a.id===id);
@@ -3880,6 +4042,21 @@ async function preVisualizarHTMLAtividade(){
     return;
   }
   conteudoParseadoTemp = resultado;
+  if (resultado.tipo === 'prova'){
+    const rs = resumoProva(resultado);
+    const rot = {multipla:'múltipla escolha', associacao:'associação', completar:'completar'};
+    preview.innerHTML =
+      '<div class="turma-card"><h3>'+escapeHTML(resultado.titulo)+' <span class="badge-pendente" style="background:var(--folder-escuro);">Prova — correção automática</span></h3>'+
+      '<p style="font-size:.85rem;margin:8px 0;color:var(--ink-suave);">'+rs.questoes+' questão(ões)'+(rs.imagens?' · '+rs.imagens+' imagem(ns)':'')+'. O aluno responde na plataforma e recebe a nota ao enviar; a nota vai direto para o módulo Notas. Use "👁 Ver como o aluno" no card para conferir o gabarito antes de abrir para a turma.</p>'+
+      '<ul style="margin:0 0 4px 18px;font-size:.85rem;">'+resultado.questoes.map(q=>'<li>Questão '+q.numero+(q.tema?' — '+escapeHTML(q.tema):'')+': '+rot[q.tipo]+
+        (q.tipo==='multipla'?' ('+q.opcoes.length+' alternativas, correta '+q.correta+')':q.tipo==='associacao'?' ('+q.itens.length+' itens, gabarito '+q.itens.map((it,k)=>(k+1)+'-'+it.correta).join(', ')+')':' ('+q.frases.length+' lacunas)')+
+        (q.valor!==1?' · peso '+q.valor:'')+'</li>').join('')+'</ul></div>';
+    document.getElementById('input-nome-nova-atividade').value = resultado.titulo;
+    document.getElementById('input-valor-nova-atividade').value = '';
+    document.getElementById('input-valor-nova-atividade').placeholder = 'Quanto vale a prova? Ex.: 4';
+    camposDepois.hidden = false;
+    return;
+  }
   if (resultado.tipo === 'pesquisa'){
     preview.innerHTML =
       '<div class="turma-card"><h3>'+escapeHTML(resultado.titulo)+' <span class="badge-pendente" style="background:var(--ink);">Pesquisa — entrega de texto</span></h3>'+
@@ -3958,6 +4135,36 @@ document.getElementById('btn-cadastrar-atividade').addEventListener('click', asy
     if (msgValid){ erroMaterial.textContent = msgValid; erroMaterial.hidden = false; return; }
   }
   const btnCad = document.getElementById('btn-cadastrar-atividade');
+  if (conteudoParseadoTemp.tipo === 'prova'){
+    if (!Object.keys(turmasIds).length){ msg.hidden=false; msg.style.color='var(--vermelho)'; msg.textContent='Marque pelo menos uma turma.'; return; }
+    if (isNaN(valorDigitado) || valorDigitado<=0){ msg.hidden=false; msg.style.color='var(--vermelho)'; msg.textContent='Informe quanto vale a prova (campo Valor).'; return; }
+    btnCad.disabled = true;
+    try{
+      const p = conteudoParseadoTemp;
+      const conteudo = {titulo:p.titulo, subtitulo:p.subtitulo, instrucoes:p.instrucoes, questoes:p.questoes};
+      const novaId = await criarAtividadeProva(conteudo, {nomeAtividade, valorTotal:valorDigitado, unidade, disciplina, turmasIds});
+      let aviso = '';
+      if (arquivoMaterial){
+        try{ await vincularMaterialAtividade(novaId, arquivoMaterial); aviso = ' Material de apoio anexado.'; }
+        catch(e){ aviso = ' Atenção: o material não foi anexado ('+e.message+').'; }
+      }
+      inputMaterial.value = '';
+      document.getElementById('input-nome-nova-atividade').value = '';
+      document.getElementById('input-valor-nova-atividade').value = '';
+      document.getElementById('select-disciplina-nova-atividade').value = '';
+      document.querySelectorAll('#checkboxes-turmas-nova-atividade input[type=checkbox]:checked').forEach(cb=>{ cb.checked = false; });
+      document.getElementById('textarea-html-atividade').value = '';
+      document.getElementById('preview-html-atividade').innerHTML = '';
+      document.getElementById('campos-atividade-apos-preview').hidden = true;
+      conteudoParseadoTemp = null;
+      msg.hidden=false; msg.style.color = aviso.startsWith(' Atenção') ? 'var(--vermelho)' : 'var(--verde)';
+      msg.textContent = 'Prova cadastrada e ABERTA para as turmas marcadas. Se ainda não for a hora de aplicar, use "Fechar prova" no card.'+aviso;
+      atividadesCacheModulo = await buscarAtividadesCadastradas();
+      renderListaAtividadesCadastro();
+    } catch(e){ msg.hidden=false; msg.style.color='var(--vermelho)'; msg.textContent='Erro ao cadastrar: '+e.message; }
+    btnCad.disabled = false;
+    return;
+  }
   if (conteudoParseadoTemp.tipo === 'pesquisa'){
     if (!Object.keys(turmasIds).length){ msg.hidden=false; msg.style.color='var(--vermelho)'; msg.textContent='Marque pelo menos uma turma.'; return; }
     if (isNaN(valorDigitado) || valorDigitado<=0){ msg.hidden=false; msg.style.color='var(--vermelho)'; msg.textContent='Informe o valor da pesquisa (ex.: 1).'; return; }
@@ -5984,6 +6191,856 @@ function gerarDocumentoDuplas(reg, turmasSel){
   });
 }
 
+/* ===== PROVA DIGITAL (múltipla escolha, associação e completar — correção automática no envio) =====
+   Cadastro:  atividadesCadastradas/{id} {tipoEspecial:'prova', nomeAtividade, valorTotal, unidade, disciplina, turmasIds, ativa, provaConteudoId, resumo}
+   Conteúdo:  materiais/{provaConteudoId} {tipo:'application/x-prova+json', conteudo:'<JSON>'}  (fica fora da lista de atividades para não pesar o carregamento)
+   Rascunho:  turmas/{turma}/provasRascunho/{codigo}/{aluno} {respostas, atualizadoEm}
+   Envio:     turmas/{turma}/atividades/{codigo}/alunos/{aluno} {tipo:'prova', respostas, nota, detalhe, enviadoEm}
+   A nota fica no mesmo lugar das demais atividades e entra sozinha no módulo Notas. */
+
+const cacheConteudoProva = {};
+let provaEstado = null;          // {ativ, conteudo, respostas, preview, tk, chave}
+let timerAutosaveProva = null;
+
+/* ---------- leitura do HTML colado ---------- */
+function parsearProvaDoHTML(raiz, titulo, subtitulo){
+  const txt = (el, sel)=>{ const n = el.querySelector(sel); return n ? n.textContent.trim() : ''; };
+  const instrucoes = txt(raiz, 'instrucoes');
+  const qs = Array.from(raiz.querySelectorAll('questao'));
+  if (!qs.length) throw new Error('A prova não tem nenhuma <questao>.');
+  const questoes = qs.map((q, i)=>{
+    const n = i+1;
+    const tipo = String(q.getAttribute('tipo')||'multipla').toLowerCase();
+    const peso = parseFloat(String(q.getAttribute('valor')||'1').replace(',','.'));
+    const base = {
+      numero:n, tipo, tema:q.getAttribute('tema')||'', valor: isNaN(peso)||peso<=0 ? 1 : peso,
+      enunciado: txt(q,'enunciado'), pergunta: txt(q,'pergunta'),
+      imagens: Array.from(q.querySelectorAll('imagem')).map(im=>({src:im.getAttribute('src')||'', alt:im.getAttribute('alt')||''})).filter(x=>x.src)
+    };
+    const opcoes = Array.from(q.querySelectorAll('opcao')).map(o=>({letra:(o.getAttribute('letra')||'').trim().toUpperCase(), texto:o.textContent.trim(), correta:o.getAttribute('correta')==='true'}));
+    if (tipo==='multipla'){
+      if (opcoes.length<2) throw new Error('Questão '+n+': precisa de pelo menos 2 <opcao>.');
+      const certas = opcoes.filter(o=>o.correta);
+      if (certas.length!==1) throw new Error('Questão '+n+': marque exatamente uma <opcao> com correta="true".');
+      return Object.assign(base, {opcoes:opcoes.map(o=>({letra:o.letra, texto:o.texto})), correta:certas[0].letra});
+    }
+    if (tipo==='associacao'){
+      const itens = Array.from(q.querySelectorAll('item')).map(it=>({texto:it.textContent.trim(), correta:(it.getAttribute('correta')||'').trim().toUpperCase()}));
+      if (!itens.length) throw new Error('Questão '+n+' (associação): faltam os <item>.');
+      const letras = opcoes.map(o=>o.letra);
+      itens.forEach((it,k)=>{ if (!letras.includes(it.correta)) throw new Error('Questão '+n+', item '+(k+1)+': correta="'+it.correta+'" não existe entre as opções.'); });
+      return Object.assign(base, {itens, opcoes:opcoes.map(o=>({letra:o.letra, texto:o.texto}))});
+    }
+    if (tipo==='completar'){
+      const termos = Array.from(q.querySelectorAll('termo')).map(t=>t.textContent.trim()).filter(Boolean);
+      const frases = Array.from(q.querySelectorAll('frase')).map(f=>({letra:f.getAttribute('letra')||'', texto:f.textContent.trim(), correta:(f.getAttribute('correta')||'').trim()}));
+      if (!termos.length || !frases.length) throw new Error('Questão '+n+' (completar): faltam <termo> ou <frase>.');
+      frases.forEach(f=>{
+        if (!termos.includes(f.correta)) throw new Error('Questão '+n+', frase '+f.letra+': o termo correto "'+f.correta+'" não está no banco de palavras.');
+        if (!f.texto.includes('___')) throw new Error('Questão '+n+', frase '+f.letra+': marque a lacuna com ___ (três sublinhados).');
+      });
+      return Object.assign(base, {termos, frases});
+    }
+    throw new Error('Questão '+n+': tipo "'+tipo+'" não reconhecido (use multipla, associacao ou completar).');
+  });
+  return {tipo:'prova', titulo, subtitulo, instrucoes, questoes, perguntas:[]};
+}
+function itensDaQuestaoProva(q){ return q.tipo==='associacao' ? q.itens.length : q.tipo==='completar' ? q.frases.length : 1; }
+function resumoProva(c){
+  const tipos = {multipla:0, associacao:0, completar:0};
+  c.questoes.forEach(q=>{ tipos[q.tipo]++; });
+  return {questoes:c.questoes.length, multipla:tipos.multipla, associacao:tipos.associacao, completar:tipos.completar, imagens:c.questoes.reduce((s,q)=>s+q.imagens.length,0)};
+}
+
+/* ---------- correção ---------- */
+function corrigirProva(conteudo, respostas, valorTotal){
+  respostas = respostas || {};
+  const pesoTotal = conteudo.questoes.reduce((s,q)=>s+(q.valor||1),0) || 1;
+  let soma = 0;
+  const detalhe = conteudo.questoes.map(q=>{
+    const r = respostas['q'+q.numero];
+    let acertos = 0, total = itensDaQuestaoProva(q);
+    if (q.tipo==='multipla') acertos = (r && r===q.correta) ? 1 : 0;
+    else if (q.tipo==='associacao') q.itens.forEach((it,k)=>{ if (r && r[k]===it.correta) acertos++; });
+    else if (q.tipo==='completar') q.frases.forEach((f,k)=>{ if (r && r[k]===f.correta) acertos++; });
+    const max = (q.valor||1)/pesoTotal*valorTotal;
+    const pontos = total ? max*acertos/total : 0;
+    soma += pontos;
+    return {numero:q.numero, tipo:q.tipo, tema:q.tema, acertos, total, pontos:Math.round(pontos*100)/100, max:Math.round(max*100)/100};
+  });
+  return {nota:Math.min(Math.round(soma*100)/100, valorTotal), detalhe,
+    acertos: detalhe.reduce((s,d)=>s+d.acertos,0), totalItens: detalhe.reduce((s,d)=>s+d.total,0)};
+}
+function questaoRespondida(q, r){
+  if (q.tipo==='multipla') return !!r;
+  const n = itensDaQuestaoProva(q);
+  if (!r) return false;
+  for (let k=0;k<n;k++) if (!r[k]) return false;
+  return true;
+}
+function fmtNotaProva(v){ return (Math.round((Number(v)||0)*100)/100).toLocaleString('pt-BR',{minimumFractionDigits:1, maximumFractionDigits:2}); }
+
+/* ---------- conteúdo (salvo à parte) ---------- */
+async function salvarConteudoProva(conteudo){
+  const ref = db.ref('materiais').push();
+  try{
+    await ref.set({nome:'prova.json', tipo:'application/x-prova+json', conteudo:JSON.stringify(conteudo), criadoEm:Date.now()});
+  } catch(e){
+    if (/permission/i.test(e.message)) throw new Error('O banco recusou a gravação do conteúdo da prova (permission_denied). Confira se o nó "materiais" está nas regras do Realtime Database.');
+    throw e;
+  }
+  return ref.key;
+}
+async function carregarConteudoProva(registroOuAtiv){
+  const id = registroOuAtiv.provaConteudoId;
+  if (!id) throw new Error('Esta prova está sem conteúdo cadastrado.');
+  if (cacheConteudoProva[id]) return cacheConteudoProva[id];
+  const reg = (await db.ref('materiais/'+id).once('value')).val();
+  if (!reg || !reg.conteudo) throw new Error('O conteúdo desta prova não foi encontrado no banco.');
+  cacheConteudoProva[id] = JSON.parse(reg.conteudo);
+  return cacheConteudoProva[id];
+}
+async function criarAtividadeProva(conteudo, dados){
+  const provaConteudoId = await salvarConteudoProva(conteudo);
+  const numero = await proximoNumeroAtividade();
+  const codigo = gerarCodigoAtividade(numero);
+  const ref = db.ref('atividadesCadastradas').push();
+  await ref.set(Object.assign({tipoEspecial:'prova', modeloConteudo:'', numero, codigo, ativa:true, criadaEm:Date.now(),
+    provaConteudoId, resumo:resumoProva(conteudo), instrucoes:conteudo.instrucoes||''}, dados));
+  return ref.key;
+}
+
+/* ---------- renderização (aluno e visualização do professor) ---------- */
+function htmlQuestaoProva(q, r, bloqueada){
+  const dis = bloqueada ? ' disabled' : '';
+  let h = '<section class="prova-questao" id="prova-q'+q.numero+'" data-q="'+q.numero+'">'+
+    '<h3 class="prova-q-titulo"><span class="prova-q-num">Questão '+q.numero+'</span>'+(q.tema?' — '+escapeHTML(q.tema):'')+'<span class="prova-q-status" data-status-q="'+q.numero+'"></span></h3>';
+  if (q.enunciado) h += '<p class="prova-enunciado">'+escapeHTML(q.enunciado)+'</p>';
+  q.imagens.forEach((im,k)=>{ h += '<button type="button" class="prova-imagem" data-img-q="'+q.numero+'" data-img-k="'+k+'" title="Toque para ampliar"><img src="'+im.src+'" alt="'+escapeHTML(im.alt||('Imagem da questão '+q.numero))+'" loading="lazy"></button>'; });
+  if (q.pergunta) h += '<p class="prova-pergunta">'+escapeHTML(q.pergunta)+'</p>';
+  if (q.tipo==='multipla'){
+    h += '<div class="prova-opcoes" role="radiogroup">'+q.opcoes.map(o=>
+      '<label class="prova-opcao'+(r===o.letra?' marcada':'')+'"><input type="radio" name="prova-q'+q.numero+'" value="'+o.letra+'"'+(r===o.letra?' checked':'')+dis+'>'+
+      '<span class="prova-letra">'+o.letra+'</span><span>'+escapeHTML(o.texto)+'</span></label>').join('')+'</div>';
+  } else if (q.tipo==='associacao'){
+    h += '<div class="prova-assoc">'+
+      '<div class="prova-coluna"><p class="prova-coluna-titulo">Coluna 2 — descrições</p>'+q.opcoes.map(o=>'<p class="prova-desc"><strong>'+o.letra+')</strong> '+escapeHTML(o.texto)+'</p>').join('')+'</div>'+
+      '<div class="prova-coluna"><p class="prova-coluna-titulo">Coluna 1 — selecione a letra</p>'+q.itens.map((it,k)=>{
+        const v = r && r[k] ? r[k] : '';
+        return '<label class="prova-item-assoc"><span>'+(k+1)+'. '+escapeHTML(it.texto)+'</span>'+
+          '<select data-assoc-q="'+q.numero+'" data-k="'+k+'"'+dis+'><option value="">—</option>'+q.opcoes.map(o=>'<option value="'+o.letra+'"'+(v===o.letra?' selected':'')+'>'+o.letra+'</option>').join('')+'</select></label>';
+      }).join('')+'</div></div>';
+  } else if (q.tipo==='completar'){
+    h += '<p class="prova-banco"><strong>Banco de palavras:</strong> '+q.termos.map(t=>'<span class="prova-termo">'+escapeHTML(t)+'</span>').join(' ')+'</p>'+
+      q.frases.map((f,k)=>{
+        const v = r && r[k] ? r[k] : '';
+        const sel = '<select class="prova-lacuna" data-comp-q="'+q.numero+'" data-k="'+k+'"'+dis+'><option value="">selecione…</option>'+q.termos.map(t=>'<option value="'+escapeHTML(t)+'"'+(v===t?' selected':'')+'>'+escapeHTML(t)+'</option>').join('')+'</select>';
+        const partes = f.texto.split('___');
+        return '<p class="prova-frase"><strong>'+escapeHTML(f.letra)+')</strong> '+escapeHTML(partes[0])+sel+escapeHTML(partes.slice(1).join('___'))+'</p>';
+      }).join('');
+  }
+  return h+'</section>';
+}
+function htmlResultadoProva(ativ, corr, conteudo, simulado){
+  return '<div class="media-card media-card-final" style="margin:0 0 16px;"><h4>'+(simulado?'Nota (simulação)':'Sua nota')+'</h4>'+
+    '<p class="media-valor">'+fmtNotaProva(corr.nota)+' <span style="font-size:1rem;opacity:.75;">de '+fmtNotaProva(ativ.valorTotal)+'</span></p>'+
+    '<p class="media-formula">'+corr.acertos+' de '+corr.totalItens+' itens corretos</p></div>'+
+    '<div class="admin-tabela-wrap"><table class="tabela-alunos"><thead><tr><th>Questão</th><th>Resultado</th><th>Pontos</th></tr></thead><tbody>'+
+    corr.detalhe.map(d=>{
+      const res = d.total===1 ? (d.acertos ? '<span class="tag-status tag-ativo">✓ Correta</span>' : '<span class="tag-status tag-inativo">✗ Incorreta</span>')
+        : '<span class="tag-status '+(d.acertos===d.total?'tag-ativo':d.acertos?'tag-admin':'tag-inativo')+'">'+d.acertos+' de '+d.total+' corretos</span>';
+      return '<tr><td><strong>'+d.numero+'</strong> — '+escapeHTML(d.tema||'')+'</td><td>'+res+'</td><td>'+fmtNotaProva(d.pontos)+' / '+fmtNotaProva(d.max)+'</td></tr>';
+    }).join('')+'</tbody></table></div>';
+}
+function preencherCabecalhoProva(ativ, nomeAluno){
+  document.getElementById('titulo-prova').textContent = ativ.titulo;
+  document.getElementById('subtitulo-prova').textContent = 'prova · vale '+fmtNotaProva(ativ.valorTotal)+' ponto(s) · '+nomeAluno;
+}
+function ligarInteracoesProva(conteudo){
+  const area = document.getElementById('area-prova');
+  area.querySelectorAll('input[type=radio]').forEach(inp=>inp.addEventListener('change', ()=>{
+    const q = Number(inp.name.replace('prova-q',''));
+    provaEstado.respostas['q'+q] = inp.value;
+    area.querySelectorAll('input[name="'+inp.name+'"]').forEach(x=>x.closest('.prova-opcao').classList.toggle('marcada', x.checked));
+    aposMudarRespostaProva();
+  }));
+  area.querySelectorAll('[data-assoc-q],[data-comp-q]').forEach(sel=>sel.addEventListener('change', ()=>{
+    const q = sel.dataset.assocQ || sel.dataset.compQ;
+    const prev = provaEstado.respostas['q'+q];
+    const arr = Array.isArray(prev) ? prev.slice() : (prev && typeof prev==='object' ? Object.keys(prev).reduce((acc,k)=>{ acc[Number(k)] = prev[k]; return acc; }, []) : []);
+    arr[Number(sel.dataset.k)] = sel.value;
+    for (let i=0;i<arr.length;i++) if (arr[i]==null) arr[i] = '';
+    provaEstado.respostas['q'+q] = arr;
+    aposMudarRespostaProva();
+  }));
+  area.querySelectorAll('[data-img-q]').forEach(b=>b.addEventListener('click', ()=>{
+    const q = conteudo.questoes.find(x=>x.numero===Number(b.dataset.imgQ));
+    const im = q && q.imagens[Number(b.dataset.imgK)];
+    if (im) abrirModal('Questão '+q.numero+' — imagem', '<img src="'+im.src+'" alt="'+escapeHTML(im.alt||'')+'" style="width:100%;height:auto;border-radius:8px;">');
+  }));
+}
+function atualizarProgressoProva(){
+  const c = provaEstado.conteudo;
+  let feitas = 0;
+  c.questoes.forEach(q=>{
+    const ok = questaoRespondida(q, provaEstado.respostas['q'+q.numero]);
+    if (ok) feitas++;
+    const st = document.querySelector('[data-status-q="'+q.numero+'"]');
+    if (st) st.innerHTML = ok ? '<span class="tag-status tag-ativo">respondida</span>' : '<span class="tag-status">pendente</span>';
+  });
+  const el = document.getElementById('progresso-prova');
+  if (el){
+    el.innerHTML = '<div class="prova-progresso-barra"><span style="width:'+Math.round(feitas/c.questoes.length*100)+'%"></span></div>'+
+      '<div class="prova-progresso-txt">'+feitas+' de '+c.questoes.length+' questões respondidas'+
+      ' <span class="prova-nav">'+c.questoes.map(q=>'<button type="button" class="prova-nav-btn'+(questaoRespondida(q, provaEstado.respostas['q'+q.numero])?' ok':'')+'" data-ir-q="'+q.numero+'">'+q.numero+'</button>').join('')+'</span></div>';
+    el.querySelectorAll('[data-ir-q]').forEach(b=>b.addEventListener('click', ()=>{
+      const alvo = document.getElementById('prova-q'+b.dataset.irQ);
+      if (alvo) alvo.scrollIntoView({behavior:'smooth', block:'start'});
+    }));
+  }
+  return feitas;
+}
+function aposMudarRespostaProva(){
+  atualizarProgressoProva();
+  if (provaEstado.preview) return;
+  clearTimeout(timerAutosaveProva);
+  marcarStatusProva('Salvando…');
+  timerAutosaveProva = setTimeout(salvarRascunhoProva, 900);
+}
+function marcarStatusProva(t, alerta){
+  const el = document.getElementById('status-prova'); if (!el) return;
+  el.textContent = t; el.style.color = alerta ? 'var(--vermelho)' : 'var(--ink-suave)';
+}
+async function salvarRascunhoProva(){
+  const e = provaEstado; if (!e || e.preview || e.enviada) return;
+  const agora = Date.now();
+  try{ localStorage.setItem('prova_'+e.tk+'_'+e.ativ.codigo+'_'+e.chave, JSON.stringify({respostas:e.respostas, em:agora})); } catch(x){}
+  try{
+    await db.ref('turmas/'+e.tk+'/provasRascunho/'+e.ativ.codigo+'/'+e.chave).set({respostas:e.respostas, atualizadoEm:agora, nome:identidade.nome});
+    if (monitorAluno) monitorAluno.ref.update({respondidas:contarRespondidasProva(), ultimoSinal:agora}).catch(()=>{});
+    marcarStatusProva('Respostas salvas às '+new Date(agora).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+' — ainda não enviadas');
+  } catch(x){ marcarStatusProva('Sem conexão — as respostas ficaram guardadas neste aparelho.', true); }
+}
+function montarTelaProvaEmAndamento(ativ, conteudo){
+  const area = document.getElementById('area-prova');
+  area.innerHTML =
+    (provaEstado.preview ? '<div class="aviso-entrega aviso-preview">👁 <strong>Visualização do professor</strong> — é esta a tela que o aluno vê. Pode responder para testar o gabarito: ao enviar, aparece a nota simulada e nada é salvo.</div>' : '')+
+    (conteudo.instrucoes ? '<details class="prova-instrucoes" open><summary>Instruções</summary><p>'+escapeHTML(conteudo.instrucoes)+'</p></details>' : '')+
+    '<div class="prova-progresso" id="progresso-prova"></div>'+
+    conteudo.questoes.map(q=>htmlQuestaoProva(q, provaEstado.respostas['q'+q.numero], false)).join('')+
+    '<div class="prova-rodape-envio">'+
+    '<p id="status-prova" style="font-size:.8rem;margin:0 0 10px;color:var(--ink-suave);">'+(provaEstado.preview?'Visualização — nada é salvo.':'As respostas são salvas automaticamente. A nota só é calculada quando você enviar.')+'</p>'+
+    '<button type="button" class="botao botao-primario" id="btn-enviar-prova">Enviar prova</button>'+
+    '<div class="confirmacao-envio" id="confirmacao-prova" hidden><p id="confirmacao-prova-texto"></p><div class="confirmacao-botoes">'+
+    '<button type="button" class="botao botao-primario botao-pequeno" id="btn-confirmar-prova">Sim, enviar</button>'+
+    '<button type="button" class="botao botao-secundario botao-pequeno" id="btn-cancelar-prova">Voltar e revisar</button></div></div>'+
+    '<p class="erro-msg" id="erro-prova" hidden></p></div>';
+  ligarInteracoesProva(conteudo);
+  atualizarProgressoProva();
+  document.getElementById('btn-enviar-prova').addEventListener('click', ()=>{
+    const feitas = atualizarProgressoProva();
+    const faltam = conteudo.questoes.length - feitas;
+    document.getElementById('confirmacao-prova-texto').textContent = faltam
+      ? 'Atenção: '+faltam+' questão(ões) ainda têm itens sem resposta — itens em branco contam como errados. Deseja enviar mesmo assim? Depois de enviada, a prova não pode ser alterada.'
+      : 'Enviar a prova agora? Depois de enviada, ela não pode ser alterada e a nota aparece em seguida.';
+    document.getElementById('confirmacao-prova').hidden = false;
+    document.getElementById('confirmacao-prova').scrollIntoView({behavior:'smooth', block:'center'});
+  });
+  document.getElementById('btn-cancelar-prova').addEventListener('click', ()=>{ document.getElementById('confirmacao-prova').hidden = true; });
+  document.getElementById('btn-confirmar-prova').addEventListener('click', enviarProva);
+}
+
+/* ---------- aluno ---------- */
+async function abrirProvaAluno(){
+  const ativ = atividadeAtual;
+  const tk = identidade.turmaKey, chave = turmaSlug(identidade.nome);
+  mostrarTela('tela-carregando');
+  let conteudo, sub, rasc;
+  try{
+    [conteudo, sub, rasc] = await Promise.all([
+      carregarConteudoProva(ativ),
+      buscarSubmissaoAtividade(tk, ativ.codigo, chave),
+      db.ref('turmas/'+tk+'/provasRascunho/'+ativ.codigo+'/'+chave).once('value').then(s=>s.val())
+    ]);
+  } catch(e){
+    document.getElementById('erro-texto').textContent = 'Não foi possível abrir a prova: '+e.message;
+    mostrarTela('tela-erro'); return;
+  }
+  preencherCabecalhoProva(ativ, identidade.nome);
+  if (sub && sub.enviadoEm){
+    provaEstado = {ativ, conteudo, respostas:sub.respostas||{}, enviada:true, tk, chave};
+    const corr = {nota:sub.nota, detalhe:sub.detalhe||[], acertos:sub.acertos||0, totalItens:sub.totalItens||0};
+    document.getElementById('area-prova').innerHTML =
+      '<div class="aviso-entrega aviso-ok">✓ Prova enviada em '+formatarData(sub.enviadoEm)+'. Ela não pode mais ser alterada.</div>'+htmlResultadoProva(ativ, corr, conteudo, false);
+    mostrarTela('tela-prova'); window.scrollTo({top:0}); return;
+  }
+  let local = null;
+  try{ local = JSON.parse(localStorage.getItem('prova_'+tk+'_'+ativ.codigo+'_'+chave)||'null'); } catch(e){}
+  const candidatos = [];
+  if (rasc && rasc.respostas) candidatos.push({r:rasc.respostas, em:rasc.atualizadoEm||0});
+  if (local && local.respostas) candidatos.push({r:local.respostas, em:local.em||0});
+  candidatos.sort((a,b)=>b.em-a.em);
+  provaEstado = {ativ, conteudo, respostas: candidatos.length ? JSON.parse(JSON.stringify(candidatos[0].r)) : {}, preview:false, tk, chave};
+  montarTelaProvaEmAndamento(ativ, conteudo);
+  mostrarTela('tela-prova'); window.scrollTo({top:0});
+  iniciarMonitorProva();
+}
+async function enviarProva(){
+  const e = provaEstado;
+  const btn = document.getElementById('btn-confirmar-prova');
+  const erro = document.getElementById('erro-prova');
+  btn.disabled = true; erro.hidden = true;
+  const corr = corrigirProva(e.conteudo, e.respostas, Number(e.ativ.valorTotal)||0);
+  if (e.preview){
+    document.getElementById('area-prova').innerHTML =
+      '<div class="aviso-entrega aviso-preview">👁 Simulação do professor — nada foi salvo. Na tela do aluno, esta é a nota que apareceria após o envio.</div>'+
+      htmlResultadoProva(e.ativ, corr, e.conteudo, true)+
+      '<button type="button" class="botao botao-secundario" id="btn-refazer-preview" style="margin-top:14px;">Responder de novo</button>';
+    document.getElementById('btn-refazer-preview').addEventListener('click', ()=>{ provaEstado.respostas = {}; montarTelaProvaEmAndamento(e.ativ, e.conteudo); window.scrollTo({top:0}); });
+    window.scrollTo({top:0}); return;
+  }
+  try{
+    const ref = db.ref('turmas/'+e.tk+'/atividades/'+e.ativ.codigo+'/alunos/'+e.chave);
+    const atual = (await ref.once('value')).val();
+    if (atual && atual.enviadoEm){ await abrirProvaAluno(); return; }
+    clearTimeout(timerAutosaveProva);
+    await ref.set({tipo:'prova', nome:identidade.nome, turma:identidade.turmaNome, respostas:e.respostas,
+      nota:corr.nota, acertos:corr.acertos, totalItens:corr.totalItens, detalhe:corr.detalhe, enviadoEm:Date.now()});
+    try{ localStorage.removeItem('prova_'+e.tk+'_'+e.ativ.codigo+'_'+e.chave); } catch(x){}
+    pararMonitorProva('enviada');
+    await abrirProvaAluno();
+  } catch(x){
+    erro.textContent = 'Não foi possível enviar ('+x.message+'). Suas respostas continuam salvas; verifique a conexão e tente de novo.';
+    erro.hidden = false; btn.disabled = false;
+  }
+}
+
+/* ---------- professor ---------- */
+async function abrirPreviewProvaProfessor(registro){
+  const ativ = construirAtividadeEfetiva(registro);
+  mostrarTela('tela-carregando');
+  let conteudo;
+  try{ conteudo = await carregarConteudoProva(registro); }
+  catch(e){ mostrarTela('tela-professor-atividades'); alert(e.message); return; }
+  provaEstado = {ativ, conteudo, respostas:{}, preview:true};
+  preencherCabecalhoProva(ativ, 'Nome do Aluno');
+  montarTelaProvaEmAndamento(ativ, conteudo);
+  mostrarTela('tela-prova'); window.scrollTo({top:0});
+}
+function cardProvaHtml(a){
+  const turmasHtml = Object.keys(a.turmasIds||{}).map(tid=>turmasCacheAtiv.find(x=>x.id===tid)).filter(Boolean)
+    .sort((x,y)=>x.nome.localeCompare(y.nome,'pt-BR'))
+    .map(t=>'<button type="button" class="pill-turma" data-acao="resultados-prova-turma" data-turma-id="'+t.id+'" title="Ver os resultados desta turma">'+escapeHTML(t.nome)+'</button>').join('')
+    || '<span class="stat-mini" style="font-style:italic;">Nenhuma turma com acesso ainda</span>';
+  const r = a.resumo || {};
+  const aberta = a.ativa!==false;
+  return '<div class="turma-card" data-ativ-id="'+a.id+'">'+
+    '<div class="turma-card-topo"><h3>'+escapeHTML(a.nomeAtividade||'Prova')+' <span class="codigo-atividade">'+a.codigo+'</span> '+
+    '<span class="'+(aberta?'badge-liberado':'badge-pendente')+'">'+(aberta?'Aberta':'Fechada')+'</span> '+
+    '<span class="badge-pendente" style="background:var(--folder-escuro);">Prova</span></h3>'+
+    '<div class="turma-card-botoes">'+
+    '<button type="button" class="botao-texto" data-acao="monitor-prova">📡 Monitor ao vivo</button>'+
+    '<button type="button" class="botao-texto" data-acao="ver-como-aluno-prova">👁 Ver como o aluno</button>'+
+    '<button type="button" class="botao-texto" data-acao="resultados-prova">Resultados →</button>'+
+    '<button type="button" class="botao-texto" data-acao="alternar-prova">'+(aberta?'Fechar prova':'Abrir prova')+'</button>'+
+    '<button type="button" class="botao-texto" data-acao="editar-prova">Editar →</button>'+
+    '<button type="button" class="link-zerar" data-acao="excluir-atividade">Excluir</button></div></div>'+
+    '<div class="turma-card-stats"><span class="stat-mini">Valor: '+a.valorTotal+'</span><span class="stat-mini">'+(a.unidade==='2'?'2ª':'1ª')+' Unidade</span>'+
+    '<span class="stat-mini">'+(r.questoes||0)+' questões'+(r.associacao||r.completar?' ('+[r.multipla?r.multipla+' múltipla escolha':'', r.associacao?r.associacao+' associação':'', r.completar?r.completar+' completar':''].filter(Boolean).join(', ')+')':'')+'</span>'+
+    '<span class="stat-mini">Criada em: '+formatarData(a.criadaEm)+'</span>'+
+    '<span class="contagem-entregas" data-contagem-prova="'+a.id+'"><span class="stat-mini">Contando…</span></span></div>'+
+    '<div style="margin-top:8px;">'+turmasHtml+'</div></div>';
+}
+async function dadosResultadosProva(registro, turma){
+  const tk = turmaSlug(turma.nome);
+  const [subs, rasc] = await Promise.all([
+    db.ref('turmas/'+tk+'/atividades/'+registro.codigo+'/alunos').once('value').then(s=>s.val()||{}),
+    db.ref('turmas/'+tk+'/provasRascunho/'+registro.codigo).once('value').then(s=>s.val()||{})
+  ]);
+  const alunos = Object.values(turma.alunos||{}).filter(a=>a && !a.especial && a.nome).map(a=>{
+    const chave = turmaSlug(a.nome), sub = subs[chave] && subs[chave].enviadoEm ? subs[chave] : null;
+    return {nome:a.nome, chave, inabilitado:!!a.inabilitado, sub, rascunho:rasc[chave]||null,
+      situacao: sub ? 'fez' : (rasc[chave] ? 'andamento' : 'nao')};
+  }).sort((x,y)=>x.nome.localeCompare(y.nome,'pt-BR'));
+  return {tk, alunos};
+}
+function ligarCardsProva(lista){
+  const achar = el=>atividadesCacheModulo.find(a=>a.id===el.closest('.turma-card').dataset.ativId);
+  lista.querySelectorAll('[data-acao="monitor-prova"]').forEach(b=>b.addEventListener('click', e=>{ const r=achar(e.target); if (r) abrirMonitorProva(r); }));
+  lista.querySelectorAll('[data-acao="ver-como-aluno-prova"]').forEach(b=>b.addEventListener('click', e=>{ const r=achar(e.target); if (r) abrirPreviewProvaProfessor(r); }));
+  lista.querySelectorAll('[data-acao="resultados-prova"]').forEach(b=>b.addEventListener('click', e=>{ const r=achar(e.target); if (r) abrirModalResultadosProva(r); }));
+  lista.querySelectorAll('[data-acao="resultados-prova-turma"]').forEach(b=>b.addEventListener('click', e=>{ const r=achar(e.currentTarget); if (r) abrirModalResultadosProva(r, e.currentTarget.dataset.turmaId); }));
+  lista.querySelectorAll('[data-acao="editar-prova"]').forEach(b=>b.addEventListener('click', e=>{ const r=achar(e.target); if (r) abrirModalEditarProva(r); }));
+  lista.querySelectorAll('[data-acao="alternar-prova"]').forEach(b=>b.addEventListener('click', async e=>{
+    const r = achar(e.target); if (!r) return;
+    const abrir = r.ativa===false;
+    if (!confirm(abrir ? 'Abrir a prova? Ela passa a aparecer para os alunos das turmas marcadas.' : 'Fechar a prova? Ela some da lista dos alunos. Quem já está respondendo ainda consegue enviar; as notas já enviadas continuam valendo.')) return;
+    await db.ref('atividadesCadastradas/'+r.id+'/ativa').set(abrir);
+    atividadesCacheModulo = await buscarAtividadesCadastradas();
+    renderListaAtividadesCadastro();
+  }));
+  lista.querySelectorAll('[data-contagem-prova]').forEach(async el=>{
+    const r = atividadesCacheModulo.find(a=>a.id===el.dataset.contagemProva); if (!r) return;
+    try{
+      const turmas = turmasCacheAtiv.filter(t=>r.turmasIds && r.turmasIds[t.id]);
+      let fez=0, total=0, soma=0;
+      for (const t of turmas){
+        const d = await dadosResultadosProva(r, t);
+        d.alunos.filter(a=>!a.inabilitado).forEach(a=>{ total++; if (a.sub){ fez++; soma += Number(a.sub.nota)||0; } });
+      }
+      el.innerHTML = '<button type="button" class="stat-mini stat-clicavel" data-filtro-prova="fez">'+fez+'/'+total+' fizeram</button>'+
+        (fez?'<button type="button" class="stat-mini stat-clicavel" data-filtro-prova="fez">média '+fmtNotaProva(soma/fez)+'</button>':'');
+      el.querySelectorAll('[data-filtro-prova]').forEach(b=>b.addEventListener('click', ()=>abrirModalResultadosProva(r, null, b.dataset.filtroProva)));
+    } catch(e){ el.innerHTML = '<span class="stat-mini">Não foi possível contar</span>'; }
+  });
+}
+async function abrirModalResultadosProva(registro, turmaIdInicial, filtroInicial){
+  const turmas = turmasCacheAtiv.filter(t=>registro.turmasIds && registro.turmasIds[t.id]).sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR'));
+  const titulo = 'Resultados — '+(registro.nomeAtividade||registro.codigo);
+  if (!turmas.length){ abrirModal(titulo, '<p class="vazio-msg">Esta prova não está liberada para nenhuma turma. Use "Editar →" para marcar as turmas.</p>'); return; }
+  const turmaSel = turmas.find(t=>t.id===turmaIdInicial) || turmas[0];
+  abrirModal(titulo,
+    '<div class="campo" style="max-width:360px;"><label for="res-prova-turma">Turma</label><select id="res-prova-turma" class="select-turma">'+
+    turmas.map(t=>'<option value="'+t.id+'"'+(t.id===turmaSel.id?' selected':'')+'>'+escapeHTML(t.nome)+'</option>').join('')+'</select></div>'+
+    '<div id="res-prova-corpo"><p class="vazio-msg">Carregando…</p></div>');
+  const sel = document.getElementById('res-prova-turma');
+  let conteudo;
+  try{ conteudo = await carregarConteudoProva(registro); }
+  catch(e){ document.getElementById('res-prova-corpo').innerHTML = '<p class="erro-msg">'+escapeHTML(e.message)+'</p>'; return; }
+  sel.addEventListener('change', ()=>renderResultadosProva(registro, conteudo, turmas.find(t=>t.id===sel.value), 'todos'));
+  await renderResultadosProva(registro, conteudo, turmaSel, filtroInicial||'todos');
+}
+async function renderResultadosProva(registro, conteudo, turma, filtro, questaoFiltro){
+  const corpo = document.getElementById('res-prova-corpo'); if (!corpo) return;
+  corpo.innerHTML = '<p class="vazio-msg">Carregando…</p>';
+  let d;
+  try{ d = await dadosResultadosProva(registro, turma); }
+  catch(e){ corpo.innerHTML = '<p class="erro-msg">'+escapeHTML(e.message)+'</p>'; return; }
+  const ativos = d.alunos.filter(a=>!a.inabilitado);
+  const fez = ativos.filter(a=>a.situacao==='fez');
+  const grupos = {todos:d.alunos, fez, andamento:ativos.filter(a=>a.situacao==='andamento'), nao:ativos.filter(a=>a.situacao==='nao')};
+  const media = fez.length ? fez.reduce((s,a)=>s+(Number(a.sub.nota)||0),0)/fez.length : null;
+  // acerto por questão (fração média)
+  const porQuestao = conteudo.questoes.map(q=>{
+    const lista = fez.map(a=>({a, det:(a.sub.detalhe||[]).find(x=>x.numero===q.numero)})).filter(x=>x.det);
+    const pct = lista.length ? lista.reduce((s,x)=>s+x.det.acertos/x.det.total,0)/lista.length*100 : null;
+    return {q, pct, erraram: lista.filter(x=>x.det.acertos<x.det.total).map(x=>x.a)};
+  });
+  let lista = grupos[filtro] || d.alunos;
+  let rotuloFiltro = ({fez:'fizeram a prova', andamento:'começaram e não enviaram', nao:'não abriram a prova'})[filtro] || '';
+  if (questaoFiltro){
+    const pq = porQuestao.find(x=>x.q.numero===questaoFiltro);
+    lista = pq ? pq.erraram : [];
+    rotuloFiltro = 'erraram algum item da questão '+questaoFiltro;
+  }
+  const card = (k, num, rot, extra)=>'<button type="button" class="stat-card'+(filtro===k&&!questaoFiltro?' stat-card-ativo':'')+'" data-res-filtro="'+k+'"><span class="stat-num">'+num+'</span><span class="stat-label">'+rot+'</span>'+(extra||'')+'</button>';
+  corpo.innerHTML =
+    '<div class="stats-grid" style="margin:4px 0 14px;">'+
+    card('fez', fez.length+'/'+ativos.length, 'fizeram a prova')+
+    card('fez', media==null?'—':fmtNotaProva(media), 'média da turma (de '+fmtNotaProva(registro.valorTotal)+')')+
+    card('andamento', grupos.andamento.length, 'começaram e não enviaram')+
+    card('nao', grupos.nao.length, 'não abriram')+
+    '</div>'+
+    '<p style="font-weight:800;font-size:.85rem;margin:0 0 6px;">Acerto por questão <span style="font-weight:400;color:var(--ink-suave);">(clique para ver quem errou)</span></p>'+
+    '<div class="prova-acerto-questoes">'+porQuestao.map(x=>'<button type="button" class="stat-mini stat-clicavel'+(questaoFiltro===x.q.numero?' stat-alerta':'')+'" data-res-questao="'+x.q.numero+'" title="'+escapeHTML(x.q.tema||'')+'">Q'+x.q.numero+': '+(x.pct==null?'—':Math.round(x.pct)+'%')+'</button>').join('')+'</div>'+
+    (rotuloFiltro?'<p style="margin:12px 0 8px;font-size:.85rem;">Mostrando quem <strong>'+escapeHTML(rotuloFiltro)+'</strong> · <button type="button" class="botao-texto" data-res-filtro="todos">mostrar todos</button></p>':'<div style="height:12px;"></div>')+
+    (lista.length ? '<div class="admin-tabela-wrap"><table class="tabela-alunos"><thead><tr><th>Aluno</th><th>Situação</th><th>Nota</th><th>Enviada em</th></tr></thead><tbody>'+
+      lista.map(a=>'<tr class="linha-clicavel" data-res-aluno="'+escapeHTML(a.chave)+'"><td><strong>'+escapeHTML(a.nome)+'</strong>'+(a.inabilitado?' <span class="tag-status tag-inativo">Abandonou</span>':'')+'</td>'+
+        '<td>'+(a.situacao==='fez'?'<span class="tag-status tag-ativo">Enviada</span>':a.situacao==='andamento'?'<span class="tag-status tag-admin">Em andamento</span>':'<span class="tag-status tag-inativo">Não abriu</span>')+'</td>'+
+        '<td><strong>'+(a.sub?fmtNotaProva(a.sub.nota):'—')+'</strong></td><td>'+(a.sub?formatarData(a.sub.enviadoEm):'—')+'</td></tr>').join('')+
+      '</tbody></table></div>' : '<p class="vazio-msg">Nenhum aluno neste grupo.</p>')+
+    '<p style="font-size:.8rem;color:var(--ink-suave);margin:12px 0 0;">Clique em um aluno para ver a folha de respostas. As notas já estão no módulo Notas.</p>';
+  corpo.querySelectorAll('[data-res-filtro]').forEach(b=>b.addEventListener('click', ()=>renderResultadosProva(registro, conteudo, turma, b.dataset.resFiltro)));
+  corpo.querySelectorAll('[data-res-questao]').forEach(b=>b.addEventListener('click', ()=>renderResultadosProva(registro, conteudo, turma, 'fez', Number(b.dataset.resQuestao))));
+  corpo.querySelectorAll('[data-res-aluno]').forEach(tr=>tr.addEventListener('click', ()=>renderFolhaRespostasProva(registro, conteudo, turma, d, tr.dataset.resAluno, filtro, questaoFiltro)));
+}
+function renderFolhaRespostasProva(registro, conteudo, turma, d, chave, filtro, questaoFiltro){
+  const corpo = document.getElementById('res-prova-corpo');
+  const a = d.alunos.find(x=>x.chave===chave); if (!corpo || !a) return;
+  const resp = a.sub ? (a.sub.respostas||{}) : ((a.rascunho&&a.rascunho.respostas)||{});
+  const marca = ok=>ok?'<span class="tag-status tag-ativo">✓</span>':'<span class="tag-status tag-inativo">✗</span>';
+  const linhasQ = conteudo.questoes.map(q=>{
+    const r = resp['q'+q.numero];
+    let corpoQ = '';
+    if (q.tipo==='multipla'){
+      corpoQ = '<p style="margin:4px 0;">Resposta: <strong>'+(r||'em branco')+'</strong> '+marca(r===q.correta)+' · Gabarito: <strong>'+q.correta+'</strong></p>';
+    } else if (q.tipo==='associacao'){
+      corpoQ = q.itens.map((it,k)=>'<p style="margin:3px 0;">'+(k+1)+'. '+escapeHTML(it.texto)+': <strong>'+((r&&r[k])||'—')+'</strong> '+marca(r&&r[k]===it.correta)+' <span style="color:var(--ink-suave);">(gabarito '+it.correta+')</span></p>').join('');
+    } else {
+      corpoQ = q.frases.map((f,k)=>'<p style="margin:3px 0;">'+escapeHTML(f.letra)+') <strong>'+escapeHTML((r&&r[k])||'—')+'</strong> '+marca(r&&r[k]===f.correta)+' <span style="color:var(--ink-suave);">(gabarito: '+escapeHTML(f.correta)+')</span></p>').join('');
+    }
+    const det = a.sub && (a.sub.detalhe||[]).find(x=>x.numero===q.numero);
+    return '<div class="caixa-correcao" style="margin-bottom:10px;"><strong>Questão '+q.numero+'</strong> — '+escapeHTML(q.tema||'')+(det?' · '+fmtNotaProva(det.pontos)+' / '+fmtNotaProva(det.max)+' pt':'')+corpoQ+'</div>';
+  }).join('');
+  corpo.innerHTML =
+    '<button type="button" class="botao-texto" id="res-voltar" style="margin-bottom:10px;">← Voltar à lista</button>'+
+    '<h4 style="margin:0 0 6px;font-size:1.1rem;">'+escapeHTML(a.nome)+'</h4>'+
+    (a.sub ? '<p style="margin:0 0 12px;">Nota: <strong style="font-size:1.2rem;">'+fmtNotaProva(a.sub.nota)+'</strong> de '+fmtNotaProva(registro.valorTotal)+' · enviada em '+formatarData(a.sub.enviadoEm)+'</p>'
+           : '<p class="erro-msg" style="margin:0 0 12px;">'+(a.rascunho?'Prova ainda não enviada — abaixo, as respostas salvas até agora ('+formatarData(a.rascunho.atualizadoEm)+').':'O aluno ainda não abriu a prova.')+'</p>')+
+    linhasQ+
+    (a.sub||a.rascunho ? '<button type="button" class="botao botao-perigo botao-pequeno" id="res-refazer" style="margin-top:6px;">Permitir refazer a prova</button>'+
+      '<p style="font-size:.8rem;color:var(--ink-suave);margin:6px 0 0;">Apaga o envio e as respostas salvas deste aluno (a nota sai do módulo Notas). Use, por exemplo, se a internet caiu ou o aluno entrou com o nome errado.</p>' : '');
+  document.getElementById('res-voltar').addEventListener('click', ()=>renderResultadosProva(registro, conteudo, turma, filtro, questaoFiltro));
+  const br = document.getElementById('res-refazer');
+  if (br) br.addEventListener('click', async ()=>{
+    if (!confirm('Permitir que '+a.nome+' refaça a prova? O envio e a nota atuais serão apagados.')) return;
+    try{
+      await db.ref('turmas/'+d.tk+'/atividades/'+registro.codigo+'/alunos/'+chave).remove();
+      await db.ref('turmas/'+d.tk+'/provasRascunho/'+registro.codigo+'/'+chave).remove();
+      await renderResultadosProva(registro, conteudo, turma, filtro, questaoFiltro);
+    } catch(e){ alert('Erro: '+e.message); }
+  });
+}
+function abrirModalEditarProva(registro){
+  const opcoesDisc = '<option value="">— nenhuma —</option>'+(disciplinasCacheModulo||[]).map(x=>'<option value="'+escapeHTML(x.nome)+'"'+(x.nome===registro.disciplina?' selected':'')+'>'+escapeHTML(x.nome)+'</option>').join('');
+  abrirModal('Editar — '+(registro.nomeAtividade||registro.codigo),
+    '<div class="campo"><label for="ed-pv-nome">Nome da prova</label><input type="text" id="ed-pv-nome" value="'+escapeHTML(registro.nomeAtividade||'')+'"></div>'+
+    '<div class="admin-form">'+
+    '<div class="campo"><label for="ed-pv-valor">Valor (nota máxima)</label><input type="text" inputmode="decimal" id="ed-pv-valor" value="'+registro.valorTotal+'"></div>'+
+    '<div class="campo"><label for="ed-pv-unid">Unidade</label><select id="ed-pv-unid" class="select-turma"><option value="1"'+(registro.unidade!=='2'?' selected':'')+'>1ª Unidade</option><option value="2"'+(registro.unidade==='2'?' selected':'')+'>2ª Unidade</option></select></div>'+
+    '<div class="campo"><label for="ed-pv-disc">Disciplina</label><select id="ed-pv-disc" class="select-turma">'+opcoesDisc+'</select></div></div>'+
+    '<label class="admin-check"><input type="checkbox" id="ed-pv-ativa"'+(registro.ativa!==false?' checked':'')+'> Prova aberta (visível para os alunos)</label>'+
+    '<div class="campo"><label>Turmas com acesso</label><div id="ed-pv-turmas" class="lista-selecao" style="max-height:220px;"></div></div>'+
+    '<p style="font-size:.8rem;color:var(--ink-suave);margin:0 0 12px;">Se mudar o valor, as notas já enviadas são recalculadas automaticamente na nova escala.</p>'+
+    '<p class="erro-msg" id="ed-pv-erro" hidden></p><p class="msg-sucesso" id="ed-pv-ok" hidden></p>'+
+    '<button type="button" class="botao botao-primario" id="ed-pv-salvar">Salvar alterações</button>');
+  renderCheckboxesTurmas('ed-pv-turmas', turmasCacheAtiv.filter(t=>!t.arquivada || (registro.turmasIds&&registro.turmasIds[t.id])), registro.turmasIds||{});
+  document.getElementById('ed-pv-salvar').addEventListener('click', async ()=>{
+    const erro = document.getElementById('ed-pv-erro'); erro.hidden = true;
+    const nome = document.getElementById('ed-pv-nome').value.trim();
+    const valor = parseFloat(document.getElementById('ed-pv-valor').value.replace(',','.'));
+    if (!nome || isNaN(valor) || valor<=0){ erro.textContent='Informe o nome e um valor maior que zero.'; erro.hidden=false; return; }
+    const turmasIds = {};
+    document.querySelectorAll('#ed-pv-turmas input[type=checkbox]:checked').forEach(cb=>{ turmasIds[cb.value]=true; });
+    const btn = document.getElementById('ed-pv-salvar'); btn.disabled = true;
+    try{
+      await db.ref('atividadesCadastradas/'+registro.id).update({nomeAtividade:nome, valorTotal:valor, unidade:document.getElementById('ed-pv-unid').value,
+        disciplina:document.getElementById('ed-pv-disc').value, ativa:document.getElementById('ed-pv-ativa').checked, turmasIds});
+      let recalculadas = 0;
+      if (Number(registro.valorTotal)!==valor){
+        const conteudo = await carregarConteudoProva(registro);
+        for (const t of turmasCacheAtiv){
+          const tk = turmaSlug(t.nome);
+          const subs = (await db.ref('turmas/'+tk+'/atividades/'+registro.codigo+'/alunos').once('value')).val() || {};
+          for (const [ch, s] of Object.entries(subs)){
+            if (!s || !s.enviadoEm) continue;
+            const c = corrigirProva(conteudo, s.respostas, valor);
+            await db.ref('turmas/'+tk+'/atividades/'+registro.codigo+'/alunos/'+ch).update({nota:c.nota, detalhe:c.detalhe});
+            recalculadas++;
+          }
+        }
+      }
+      atividadesCacheModulo = await buscarAtividadesCadastradas();
+      renderListaAtividadesCadastro();
+      const ok = document.getElementById('ed-pv-ok'); ok.hidden = false;
+      ok.textContent = 'Alterações salvas.'+(recalculadas?' '+recalculadas+' nota(s) recalculada(s) para o novo valor.':'');
+    } catch(e){ erro.textContent='Erro: '+e.message; erro.hidden=false; }
+    btn.disabled = false;
+  });
+}
+async function badgeProvaHtml(turmaKey, ativ, chave){
+  try{
+    const sub = await buscarSubmissaoAtividade(turmaKey, ativ.codigo, chave);
+    if (sub && sub.enviadoEm) return '<span class="badge-liberado">Prova enviada — nota '+fmtNotaProva(sub.nota)+'</span>';
+    const r = (await db.ref('turmas/'+turmaKey+'/provasRascunho/'+ativ.codigo+'/'+chave).once('value')).val();
+    if (r) return '<span class="badge-pendente" style="background:var(--folder-escuro);">Em andamento — falta enviar</span>';
+    return '<span class="badge-pendente" style="background:var(--vermelho);">Prova disponível</span>';
+  } catch(e){ return '<span class="badge-pendente">Prova</span>'; }
+}
+
+/* ===== MONITOR DA PROVA (presença do aluno na tela + acompanhamento ao vivo do professor) =====
+   turmas/{turma}/provasMonitor/{codigo}/{aluno} = {nome, status:'fazendo'|'enviada'|'saiu', naTela, conectado, iniciadoEm, ultimoSinal,
+       saidas, tempoForaMs, ultimaSaida, ultimaVolta, respondidas, total, dispositivo, eventos:{push:{tipo, em, motivo}}} */
+
+/* ---------- lado do aluno ---------- */
+let monitorAluno = null; // {ref, timerBatida, timerSaida, foraDesde, saidaContada, handlers}
+
+function dispositivoAtual(){ return /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent||'') ? 'celular' : 'computador'; }
+function monitorRegistrarEvento(tipo, motivo){
+  if (!monitorAluno) return;
+  monitorAluno.ref.child('eventos').push({tipo, motivo:motivo||'', em:Date.now()}).catch(()=>{});
+}
+async function iniciarMonitorProva(){
+  pararMonitorProva(null);
+  const e = provaEstado;
+  if (!e || e.preview || e.enviada) return;
+  const ref = db.ref('turmas/'+e.tk+'/provasMonitor/'+e.ativ.codigo+'/'+e.chave);
+  let atual = {};
+  try{ atual = (await ref.once('value')).val() || {}; } catch(x){}
+  const agora = Date.now();
+  monitorAluno = {ref, foraDesde:null, saidaContada:false, timerSaida:null, timerBatida:null, saidas:atual.saidas||0, tempoForaMs:atual.tempoForaMs||0};
+  try{
+    await ref.update({nome:identidade.nome, status:'fazendo', naTela:true, conectado:true, iniciadoEm:atual.iniciadoEm||agora, ultimoSinal:agora,
+      saidas:monitorAluno.saidas, tempoForaMs:monitorAluno.tempoForaMs, ultimaVolta:agora, dispositivo:dispositivoAtual(),
+      respondidas:contarRespondidasProva(), total:e.conteudo.questoes.length});
+    monitorRegistrarEvento(atual.iniciadoEm ? 'reabriu' : 'abriu', atual.iniciadoEm ? 'abriu a prova novamente' : 'começou a prova');
+    if (ref.onDisconnect) ref.onDisconnect().update({conectado:false, naTela:false, desconectadoEm:(typeof firebase!=='undefined' && firebase.database && firebase.database.ServerValue) ? firebase.database.ServerValue.TIMESTAMP : Date.now()});
+  } catch(x){}
+  const sair = (motivo)=>{
+    if (!monitorAluno || monitorAluno.foraDesde) return;
+    monitorAluno.foraDesde = Date.now();
+    monitorAluno.saidaContada = false;
+    // espera 1,5 s para não contar toques acidentais (abrir a lista de opções, notificação rápida etc.)
+    monitorAluno.timerSaida = setTimeout(()=>{
+      if (!monitorAluno || !monitorAluno.foraDesde) return;
+      monitorAluno.saidaContada = true;
+      monitorAluno.saidas++;
+      monitorAluno.ref.update({naTela:false, saidas:monitorAluno.saidas, ultimaSaida:monitorAluno.foraDesde, motivoSaida:motivo}).catch(()=>{});
+      monitorRegistrarEvento('saiu', motivo);
+    }, 1500);
+  };
+  const voltar = ()=>{
+    if (!monitorAluno || !monitorAluno.foraDesde) return;
+    clearTimeout(monitorAluno.timerSaida);
+    const fora = Date.now() - monitorAluno.foraDesde;
+    const contou = monitorAluno.saidaContada;
+    monitorAluno.foraDesde = null;
+    if (!contou) return;
+    monitorAluno.tempoForaMs += fora;
+    monitorAluno.ref.update({naTela:true, conectado:true, ultimaVolta:Date.now(), tempoForaMs:monitorAluno.tempoForaMs, ultimoSinal:Date.now()}).catch(()=>{});
+    monitorRegistrarEvento('voltou', 'ficou fora por '+duracaoLegivel(fora));
+  };
+  const onVis = ()=>{ if (document.hidden) sair('trocou de aba ou de aplicativo'); else voltar(); };
+  const onBlur = ()=>{ if (!document.hidden) sair('a janela da prova perdeu o foco'); };
+  const onFocus = ()=>voltar();
+  const onHide = ()=>sair('fechou ou recarregou a página');
+  document.addEventListener('visibilitychange', onVis);
+  window.addEventListener('blur', onBlur);
+  window.addEventListener('focus', onFocus);
+  window.addEventListener('pagehide', onHide);
+  monitorAluno.handlers = {onVis, onBlur, onFocus, onHide};
+  monitorAluno.timerBatida = setInterval(()=>{
+    if (!monitorAluno || document.hidden) return;
+    monitorAluno.ref.update({ultimoSinal:Date.now(), conectado:true, respondidas:contarRespondidasProva()}).catch(()=>{});
+  }, 15000);
+}
+function pararMonitorProva(statusFinal, motivo){
+  if (!monitorAluno) return;
+  const m = monitorAluno;
+  clearInterval(m.timerBatida); clearTimeout(m.timerSaida);
+  if (m.handlers){
+    document.removeEventListener('visibilitychange', m.handlers.onVis);
+    window.removeEventListener('blur', m.handlers.onBlur);
+    window.removeEventListener('focus', m.handlers.onFocus);
+    window.removeEventListener('pagehide', m.handlers.onHide);
+  }
+  if (statusFinal){
+    const agora = Date.now();
+    const upd = {status:statusFinal, ultimoSinal:agora, respondidas:contarRespondidasProva()};
+    if (statusFinal==='enviada'){ upd.naTela = true; upd.enviadaEm = agora; }
+    if (statusFinal==='saiu'){ upd.naTela = false; upd.ultimaSaida = agora; upd.saidas = m.saidas+1; upd.motivoSaida = motivo||'voltou para a lista de atividades'; }
+    m.ref.update(upd).catch(()=>{});
+    m.ref.child('eventos').push({tipo:statusFinal==='enviada'?'enviou':'saiu', motivo:motivo||(statusFinal==='enviada'?'enviou a prova':'voltou para a lista de atividades sem enviar'), em:agora}).catch(()=>{});
+    if (m.ref.onDisconnect) m.ref.onDisconnect().cancel();
+  }
+  monitorAluno = null;
+}
+function contarRespondidasProva(){
+  const e = provaEstado; if (!e || !e.conteudo) return 0;
+  return e.conteudo.questoes.filter(q=>questaoRespondida(q, e.respostas['q'+q.numero])).length;
+}
+function duracaoLegivel(ms){
+  const s = Math.max(0, Math.round((ms||0)/1000));
+  if (s < 60) return s+'s';
+  const m = Math.floor(s/60), r = s%60;
+  if (m < 60) return m+'min'+(r?' '+r+'s':'');
+  return Math.floor(m/60)+'h '+(m%60)+'min';
+}
+
+/* ---------- lado do professor ---------- */
+let monitorProf = null; // {registro, turma, refs:[], dadosMon, dadosSub, timer, filtro, som, saidasVistas, alertas}
+const SEM_SINAL_MS = 45000;
+
+function situacaoMonitorAluno(aluno, mon, sub, agora){
+  if (sub && sub.enviadoEm) return mon && mon.saidas ? 'enviou-suspeito' : 'enviou';
+  if (!mon) return 'nao';
+  if (mon.status==='saiu' || mon.naTela===false) return 'fora';
+  if (mon.conectado===false || (agora - (mon.ultimoSinal||0)) > SEM_SINAL_MS) return 'sem-sinal';
+  return mon.saidas ? 'suspeito' : 'fazendo';
+}
+const LUZ_MONITOR = {
+  'fora':            {cor:'vermelho', rotulo:'FORA DA TELA AGORA', ordem:0},
+  'sem-sinal':       {cor:'amarelo',  rotulo:'Sem sinal (fechou, travou ou caiu a internet)', ordem:1},
+  'suspeito':        {cor:'laranja',  rotulo:'Na prova — já saiu da tela', ordem:2},
+  'fazendo':         {cor:'verde',    rotulo:'Na prova', ordem:3},
+  'enviou-suspeito': {cor:'azul-alerta', rotulo:'Enviou — saiu da tela durante a prova', ordem:4},
+  'enviou':          {cor:'azul',     rotulo:'Enviou', ordem:5},
+  'nao':             {cor:'cinza',    rotulo:'Não abriu a prova', ordem:6}
+};
+
+async function abrirMonitorProva(registroInicial, turmaIdInicial){
+  pararMonitorProfessor();
+  mostrarTela('tela-carregando');
+  const [registros, turmas] = await Promise.all([buscarAtividadesCadastradas(), buscarTurmasCadastradas()]);
+  turmasCacheAtiv = turmas;
+  const provas = registros.filter(r=>r.tipoEspecial==='prova').sort((a,b)=>((b.ativa!==false)-(a.ativa!==false)) || ((b.criadaEm||0)-(a.criadaEm||0)));
+  const sel = document.getElementById('monitor-prova-sel');
+  if (!provas.length){
+    sel.innerHTML = '';
+    document.getElementById('monitor-corpo').innerHTML = '<p class="vazio-msg">Nenhuma prova cadastrada. Cadastre a prova em Atividades → Nova atividade.</p>';
+    document.getElementById('monitor-turma-sel').innerHTML = '';
+    mostrarTela('tela-monitor-prova'); return;
+  }
+  sel.innerHTML = provas.map(r=>'<option value="'+r.id+'">'+escapeHTML(r.nomeAtividade||r.codigo)+(r.ativa!==false?' — aberta':' — fechada')+'</option>').join('');
+  const reg = (registroInicial && provas.find(r=>r.id===registroInicial.id)) || provas[0];
+  sel.value = reg.id;
+  sel.onchange = ()=>trocarProvaMonitor(provas.find(r=>r.id===sel.value));
+  mostrarTela('tela-monitor-prova');
+  trocarProvaMonitor(reg, turmaIdInicial);
+}
+function trocarProvaMonitor(registro, turmaIdInicial){
+  const turmas = turmasCacheAtiv.filter(t=>registro.turmasIds && registro.turmasIds[t.id]).sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR'));
+  const selT = document.getElementById('monitor-turma-sel');
+  if (!turmas.length){
+    pararMonitorProfessor();
+    selT.innerHTML = '';
+    document.getElementById('monitor-corpo').innerHTML = '<p class="vazio-msg">Esta prova não está liberada para nenhuma turma.</p>'; return;
+  }
+  selT.innerHTML = turmas.map(t=>'<option value="'+t.id+'">'+escapeHTML(t.nome)+'</option>').join('');
+  const turma = turmas.find(t=>t.id===turmaIdInicial) || turmas[0];
+  selT.value = turma.id;
+  selT.onchange = ()=>iniciarMonitorProfessor(registro, turmas.find(t=>t.id===selT.value));
+  iniciarMonitorProfessor(registro, turma);
+}
+function iniciarMonitorProfessor(registro, turma){
+  const chkSom = document.getElementById('monitor-som');
+  const somAnterior = !!(chkSom && chkSom.checked);
+  pararMonitorProfessor();
+  const tk = turmaSlug(turma.nome);
+  monitorProf = {registro, turma, tk, refs:[], dadosMon:{}, dadosSub:{}, filtro:'todos', som:somAnterior, saidasVistas:null, alertas:[], carregado:{mon:false, sub:false}};
+  const refMon = db.ref('turmas/'+tk+'/provasMonitor/'+registro.codigo);
+  const refSub = db.ref('turmas/'+tk+'/atividades/'+registro.codigo+'/alunos');
+  const cbMon = snap=>{ monitorProf.dadosMon = snap.val()||{}; monitorProf.carregado.mon = true; detectarNovosAlertas(); renderMonitorProva(); };
+  const cbSub = snap=>{ monitorProf.dadosSub = snap.val()||{}; monitorProf.carregado.sub = true; renderMonitorProva(); };
+  refMon.on('value', cbMon); refSub.on('value', cbSub);
+  monitorProf.refs = [[refMon, cbMon], [refSub, cbSub]];
+  monitorProf.timer = setInterval(renderMonitorProva, 5000);
+  document.getElementById('monitor-corpo').innerHTML = '<p class="vazio-msg">Conectando ao vivo…</p>';
+}
+function pararMonitorProfessor(){
+  if (!monitorProf) return;
+  monitorProf.refs.forEach(([r,cb])=>r.off('value', cb));
+  clearInterval(monitorProf.timer);
+  document.title = document.title.replace(/^⚠ \(\d+\) /,'');
+  monitorProf = null;
+}
+function detectarNovosAlertas(){
+  const m = monitorProf; if (!m) return;
+  const atual = {};
+  Object.entries(m.dadosMon).forEach(([ch, d])=>{ atual[ch] = {saidas:d.saidas||0, conectado:d.conectado!==false, status:d.status}; });
+  if (m.saidasVistas){
+    let novos = 0;
+    Object.entries(atual).forEach(([ch, a])=>{
+      const antes = m.saidasVistas[ch] || {saidas:0, conectado:true};
+      const d = m.dadosMon[ch];
+      if (a.saidas > antes.saidas){ novos++; m.alertas.unshift({em:Date.now(), chave:ch, nome:d.nome, texto:'saiu da tela'+(d.motivoSaida?' ('+d.motivoSaida+')':'')+' — '+a.saidas+'ª saída', grave:true}); }
+      else if (antes.conectado && !a.conectado && a.status!=='enviada'){ novos++; m.alertas.unshift({em:Date.now(), chave:ch, nome:d.nome, texto:'perdeu a conexão / fechou a prova', grave:false}); }
+    });
+    if (novos){ m.alertas = m.alertas.slice(0, 30); if (m.som) bipAlertaMonitor(); }
+  } else {
+    // primeira leitura: monta o histórico a partir dos eventos já gravados
+    Object.entries(m.dadosMon).forEach(([ch, d])=>{
+      Object.values(d.eventos||{}).filter(ev=>ev.tipo==='saiu').forEach(ev=>m.alertas.push({em:ev.em, chave:ch, nome:d.nome, texto:'saiu da tela ('+(ev.motivo||'')+')', grave:true}));
+    });
+    m.alertas.sort((a,b)=>b.em-a.em); m.alertas = m.alertas.slice(0, 30);
+  }
+  m.saidasVistas = atual;
+}
+function bipAlertaMonitor(){
+  try{
+    const Ctx = window.AudioContext || window.webkitAudioContext; if (!Ctx) return;
+    const ctx = bipAlertaMonitor.ctx || (bipAlertaMonitor.ctx = new Ctx());
+    [0, 0.25].forEach(t=>{
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'square'; o.frequency.value = 880; g.gain.value = 0.08;
+      o.connect(g); g.connect(ctx.destination);
+      o.start(ctx.currentTime+t); o.stop(ctx.currentTime+t+0.15);
+    });
+  } catch(e){}
+}
+function renderMonitorProva(){
+  const m = monitorProf; if (!m) return;
+  const corpo = document.getElementById('monitor-corpo');
+  if (!corpo || !m.carregado.mon || !m.carregado.sub) return;
+  const agora = Date.now();
+  const alunos = Object.values(m.turma.alunos||{}).filter(a=>a && !a.especial && a.nome && !a.inabilitado).map(a=>{
+    const ch = turmaSlug(a.nome), mon = m.dadosMon[ch] || null, sub = m.dadosSub[ch] && m.dadosSub[ch].enviadoEm ? m.dadosSub[ch] : null;
+    let tempoFora = (mon && mon.tempoForaMs) || 0;
+    if (mon && (mon.naTela===false || mon.status==='saiu') && mon.ultimaSaida && !sub) tempoFora += agora - mon.ultimaSaida;
+    return {nome:a.nome, chave:ch, mon, sub, situacao:situacaoMonitorAluno(a, mon, sub, agora), tempoFora};
+  });
+  const conta = k=>alunos.filter(a=>a.situacao===k).length;
+  const grupos = {
+    todos: alunos,
+    fora: alunos.filter(a=>a.situacao==='fora'),
+    'sem-sinal': alunos.filter(a=>a.situacao==='sem-sinal'),
+    suspeitos: alunos.filter(a=>a.mon && a.mon.saidas),
+    fazendo: alunos.filter(a=>['fazendo','suspeito'].includes(a.situacao)),
+    enviou: alunos.filter(a=>a.situacao==='enviou'||a.situacao==='enviou-suspeito'),
+    nao: alunos.filter(a=>a.situacao==='nao')
+  };
+  const foraAgora = grupos.fora.length;
+  document.title = (foraAgora ? '⚠ ('+foraAgora+') ' : '') + document.title.replace(/^⚠ \(\d+\) /,'');
+  const card = (k, n, rot, luz)=>'<button type="button" class="stat-card monitor-card'+(m.filtro===k?' stat-card-ativo':'')+(k==='fora'&&n?' monitor-card-alerta':'')+'" data-mon-filtro="'+k+'">'+
+    '<span class="monitor-luz luz-'+luz+(k==='fora'&&n?' piscando':'')+'"></span><span class="stat-num">'+n+'</span><span class="stat-label">'+rot+'</span></button>';
+  const lista = (grupos[m.filtro]||alunos).slice().sort((a,b)=>(LUZ_MONITOR[a.situacao].ordem-LUZ_MONITOR[b.situacao].ordem) || ((b.mon&&b.mon.saidas||0)-(a.mon&&a.mon.saidas||0)) || a.nome.localeCompare(b.nome,'pt-BR'));
+  const hora = ts=>ts?new Date(ts).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',second:'2-digit'}):'—';
+  corpo.innerHTML =
+    '<div class="stats-grid monitor-cards">'+
+    card('fora', foraAgora, 'fora da tela agora', 'vermelho')+
+    card('sem-sinal', grupos['sem-sinal'].length, 'sem sinal', 'amarelo')+
+    card('suspeitos', grupos.suspeitos.length, 'saíram da tela ao menos 1 vez', 'laranja')+
+    card('fazendo', grupos.fazendo.length, 'fazendo a prova', 'verde')+
+    card('enviou', grupos.enviou.length+'/'+alunos.length, 'enviaram', 'azul')+
+    card('nao', grupos.nao.length, 'não abriram', 'cinza')+
+    '</div>'+
+    '<div class="monitor-layout">'+
+    '<div>'+
+    (m.filtro!=='todos'?'<p style="margin:0 0 10px;font-size:.85rem;">Filtro ativo · <button type="button" class="botao-texto" data-mon-filtro="todos">mostrar todos</button></p>':'')+
+    (lista.length ? '<div class="monitor-grade">'+lista.map(a=>{
+      const luz = LUZ_MONITOR[a.situacao];
+      const mon = a.mon || {};
+      const linhas = [];
+      if (a.sub) linhas.push('Nota <strong>'+fmtNotaProva(a.sub.nota)+'</strong> · enviada '+hora(a.sub.enviadoEm));
+      else if (a.mon) linhas.push((mon.respondidas||0)+'/'+(mon.total||'?')+' questões respondidas');
+      if (mon.saidas) linhas.push('<span class="monitor-saidas">Saiu '+mon.saidas+'x</span> · fora '+duracaoLegivel(a.tempoFora));
+      if (a.situacao==='fora') linhas.push('Saiu às '+hora(mon.ultimaSaida)+' — há '+duracaoLegivel(agora-(mon.ultimaSaida||agora)));
+      if (a.situacao==='sem-sinal') linhas.push('Último sinal há '+duracaoLegivel(agora-(mon.ultimoSinal||agora)));
+      if (mon.dispositivo) linhas.push(mon.dispositivo==='celular'?'📱 celular':'💻 computador');
+      return '<button type="button" class="monitor-aluno situ-'+a.situacao+'" data-mon-aluno="'+escapeHTML(a.chave)+'">'+
+        '<span class="monitor-luz luz-'+luz.cor+(a.situacao==='fora'?' piscando':a.situacao==='fazendo'||a.situacao==='suspeito'?' pulsando':'')+'"></span>'+
+        '<span class="monitor-aluno-info"><strong>'+escapeHTML(a.nome)+'</strong><span class="monitor-aluno-status">'+luz.rotulo+'</span>'+
+        linhas.map(l=>'<span class="monitor-aluno-linha">'+l+'</span>').join('')+'</span></button>';
+    }).join('')+'</div>' : '<p class="vazio-msg">Nenhum aluno neste grupo.</p>')+
+    '</div>'+
+    '<aside class="monitor-alertas"><h3>Alertas recentes</h3>'+
+    (m.alertas.length ? m.alertas.map(al=>'<button type="button" class="monitor-alerta'+(al.grave?' grave':'')+'" data-mon-aluno="'+escapeHTML(al.chave)+'"><span>'+hora(al.em)+'</span> <strong>'+escapeHTML(al.nome||'')+'</strong> '+escapeHTML(al.texto)+'</button>').join('')
+      : '<p class="vazio-msg" style="margin:0;">Nenhuma saída registrada até agora.</p>')+
+    '</aside></div>';
+  corpo.querySelectorAll('[data-mon-filtro]').forEach(b=>b.addEventListener('click', ()=>{ m.filtro = b.dataset.monFiltro; renderMonitorProva(); }));
+  corpo.querySelectorAll('[data-mon-aluno]').forEach(b=>b.addEventListener('click', ()=>abrirDetalheMonitorAluno(b.dataset.monAluno)));
+}
+function abrirDetalheMonitorAluno(chave){
+  const m = monitorProf; if (!m) return;
+  const mon = m.dadosMon[chave] || null, sub = m.dadosSub[chave] && m.dadosSub[chave].enviadoEm ? m.dadosSub[chave] : null;
+  const aluno = Object.values(m.turma.alunos||{}).find(a=>a && turmaSlug(a.nome)===chave);
+  const nome = (aluno && aluno.nome) || (mon && mon.nome) || chave;
+  const hora = ts=>ts?new Date(ts).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',second:'2-digit'}):'—';
+  const rot = {abriu:'▶ Começou a prova', reabriu:'↻ Abriu a prova novamente', saiu:'🔴 Saiu da tela', voltou:'🟢 Voltou para a prova', enviou:'✔ Enviou a prova'};
+  const eventos = mon ? Object.values(mon.eventos||{}).sort((a,b)=>a.em-b.em) : [];
+  abrirModal(nome+' — acompanhamento da prova',
+    (mon ? '<div class="turma-card-stats" style="margin-bottom:12px;">'+
+      '<span class="stat-mini">Início: '+hora(mon.iniciadoEm)+'</span>'+
+      '<span class="stat-mini'+(mon.saidas?' stat-alerta':'')+'">Saídas da tela: '+(mon.saidas||0)+'</span>'+
+      '<span class="stat-mini">Tempo fora: '+duracaoLegivel(mon.tempoForaMs)+'</span>'+
+      '<span class="stat-mini">Respondidas: '+(mon.respondidas||0)+'/'+(mon.total||'?')+'</span>'+
+      (mon.dispositivo?'<span class="stat-mini">'+(mon.dispositivo==='celular'?'📱 celular':'💻 computador')+'</span>':'')+
+      (sub?'<span class="stat-mini">Nota: '+fmtNotaProva(sub.nota)+'</span>':'')+'</div>' : '<p class="vazio-msg">Este aluno ainda não abriu a prova.</p>')+
+    (eventos.length ? '<table class="tabela-alunos"><thead><tr><th>Hora</th><th>O que aconteceu</th></tr></thead><tbody>'+
+      eventos.map(ev=>'<tr'+(ev.tipo==='saiu'?' style="background:#FCEAE8;"':'')+'><td>'+hora(ev.em)+'</td><td><strong>'+(rot[ev.tipo]||ev.tipo)+'</strong>'+(ev.motivo?' — '+escapeHTML(ev.motivo):'')+'</td></tr>').join('')+'</tbody></table>' : '')+
+    '<p style="font-size:.8rem;color:var(--ink-suave);margin:12px 0 0;">"Saiu da tela" é registrado quando o aluno troca de aba ou de aplicativo, minimiza o navegador, clica fora da janela ou volta para a lista sem enviar — e fica fora por mais de 1,5 segundo. É um indício para você verificar, não uma prova de cola: uma ligação ou notificação também tira o aluno da tela.</p>');
+}
+
 /* ===== INICIALIZAÇÃO / ROTEAMENTO ===== */
 async function iniciar(){
   const params = new URLSearchParams(location.search);
@@ -6062,7 +7119,7 @@ document.getElementById('btn-modulo-atividades').addEventListener('click', abrir
 document.getElementById('btn-voltar-painel-atividades').addEventListener('click', async ()=>{
   mostrarTela('tela-carregando');
   const registros = await buscarAtividadesCadastradas();
-  atividadesEfetivasProf = registros.map(construirAtividadeEfetiva).filter(a=>a && a.tipo!=='entrega-texto');
+  atividadesEfetivasProf = registros.map(construirAtividadeEfetiva).filter(a=>a && a.tipo!=='entrega-texto' && a.tipo!=='prova');
   popularSeletorAtividade(true);
   mostrarTela('tela-professor-painel');
   if (atividadeSelecionadaProf || modoTodasAtividades){ renderPainelProfessorAtual(); } else { document.getElementById('turmas-lista').innerHTML='<p class="vazio-msg">Cadastre uma atividade no módulo Atividades para começar.</p>'; }
