@@ -356,6 +356,11 @@ code{font-family:var(--font-mono);background:var(--bg);padding:1px 5px;border-ra
 .alt-impressao-marcada{font-weight:800;}
 .alt-impressao-correta{text-decoration:underline;}
 .tabela-assinatura td{height:30px;vertical-align:middle;}
+.tabela-medias td{height:28px;vertical-align:middle;}
+.tabela-medias .celula-obs{font-size:.85em;}
+.tabela-medias .celula-obs:focus{outline:2px solid var(--folder-escuro);background:#FFFBEA;}
+#impressao-medias{display:none;}
+@media print{body.imprimindo-medias *{visibility:hidden;}body.imprimindo-medias #impressao-medias,body.imprimindo-medias #impressao-medias *{visibility:visible;}body.imprimindo-medias #impressao-medias{display:block;position:absolute;top:0;left:0;width:100%;background:#fff;color:#000;}}
 .tabela-assinatura .celula-assinatura{border-bottom:1px solid #000;}
 .rel-duplas-doc{background:#fff;color:#000;border:1px solid var(--borda);padding:24px;}
 .rel-duplas-pagina+.rel-duplas-pagina{margin-top:40px;border-top:2px dashed #bbb;padding-top:30px;}
@@ -1011,6 +1016,7 @@ Texto do caso/contexto, aparece uma vez no topo.
       </div>
       <div id="legenda-notas" style="margin:14px 0 6px;"></div>
       <button type="button" class="botao botao-secundario botao-pequeno no-print" id="btn-imprimir-notas" style="margin-bottom:10px;">🖨 Imprimir notas desta turma</button>
+      <button type="button" class="botao botao-primario botao-pequeno no-print" id="btn-relatorio-medias" style="margin-bottom:10px;">📄 Relatório de médias (1ª, 2ª Unidade e Final)</button>
       <div id="tabela-notas-container" style="overflow-x:auto;"></div>
       <div class="notas-imprimivel-area" id="notas-imprimivel" style="display:none;"></div>
     </div>
@@ -1471,7 +1477,7 @@ async function imprimirAtividadeRespondida(turmaNome, nomeAluno, atividade, dado
   document.body.classList.add('imprimindo-relatorio');
   window.print();
 }
-window.addEventListener('afterprint', ()=>document.body.classList.remove('imprimindo-relatorio','imprimindo-notas','imprimindo-lista-alunos','imprimindo-duplas'));
+window.addEventListener('afterprint', ()=>document.body.classList.remove('imprimindo-relatorio','imprimindo-notas','imprimindo-lista-alunos','imprimindo-duplas','imprimindo-medias'));
 
 /* ---- Visualização da atividade "como o aluno vê", acessada pelo professor — vem como gabarito já marcado ---- */
 function montarVisualizacaoAtividade(atividade){
@@ -7216,6 +7222,66 @@ function gerarDocumentoAssinatura(o){
   });
 }
 
+/* ===== RELATÓRIO DE MÉDIAS (1ª Unidade, 2ª Unidade, Média Final e Observação) ===== */
+function fmtMediaRel(txt){
+  const n = parseFloat(String(txt||'').replace(',','.'));
+  return isNaN(n) ? '—' : (Math.round(n*100)/100).toLocaleString('pt-BR',{minimumFractionDigits:1, maximumFractionDigits:2});
+}
+function gerarRelatorioMediasTurma(){
+  const sel = document.getElementById('select-turma-notas');
+  const turma = turmasCacheNotas[Number(sel.value)];
+  const linhas = Array.from(document.querySelectorAll('#tabela-notas-container table.tabela-alunos tbody tr')).filter(tr=>tr.querySelector('.celula-media-final'));
+  if (!turma || !linhas.length){ alert('Escolha uma turma com alunos para gerar o relatório.'); return; }
+  const brasoes = (document.querySelector('#folha-impressao-atividade .brasoes-impressao')||{}).innerHTML || '';
+  const instituicao = (document.querySelector('#folha-impressao-atividade .nome-instituicao-impressao')||{}).textContent || '';
+  const professor = (professorLogado && professorLogado.nome) || 'Claudio Dessa';
+  const hoje = new Date().toLocaleDateString('pt-BR');
+  const dados = linhas.map(tr=>{
+    const c0 = tr.children[0];
+    const nome = (c0.childNodes[0] && c0.childNodes[0].textContent || c0.textContent).trim();
+    const sit = Array.from(c0.querySelectorAll('.badge-pendente')).map(b=>b.textContent.trim()).join(', ');
+    const v1 = tr.querySelector('.celula-media-u1 .valor-media-unidade').textContent;
+    const v2 = tr.querySelector('.celula-media-u2 .valor-media-unidade').textContent;
+    const vf = tr.querySelector('.celula-media-final').textContent;
+    return {nome, sit, u1:fmtMediaRel(v1), u2:fmtMediaRel(v2), fin:fmtMediaRel(vf)};
+  }).sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR'));
+  const regraU2 = (document.getElementById('regra-u2-turma')||{}).textContent || '';
+  const doc =
+    '<div class="rel-duplas-pagina">'+
+    '<div class="brasoes-impressao">'+brasoes+'</div>'+
+    '<p class="nome-instituicao-impressao">'+escapeHTML(instituicao)+'</p>'+
+    '<table class="tabela-cabecalho-impressao">'+
+    '<tr><td style="width:65%;"><strong>DISCIPLINA:</strong> '+escapeHTML(turma.disciplina||'—')+'</td><td><strong>TURMA:</strong> '+escapeHTML(turma.nome)+'</td></tr>'+
+    '<tr><td><strong>PROFESSOR:</strong> '+escapeHTML(professor)+'</td><td><strong>TURNO:</strong> Noturno &nbsp;&nbsp; <strong>DATA:</strong> '+hoje+'</td></tr>'+
+    '</table>'+
+    '<h2 style="margin:16px 0 2px;font-size:1.05rem;text-align:center;text-transform:uppercase;">Relatório de médias</h2>'+
+    '<p style="margin:0 0 12px;font-size:.8rem;text-align:center;">Média Final = (Média da 1ª Unidade + Média da 2ª Unidade) ÷ 2</p>'+
+    '<table class="tabela-relatorio tabela-medias"><thead><tr>'+
+    '<th style="width:40px;text-align:center;">Nº</th><th>Estudante</th>'+
+    '<th style="width:82px;text-align:center;">Média 1ª Unidade</th><th style="width:82px;text-align:center;">Média 2ª Unidade</th><th style="width:76px;text-align:center;">Média Final</th>'+
+    '<th style="width:30%;">Observação</th></tr></thead><tbody>'+
+    dados.map((d,i)=>'<tr><td style="text-align:center;">'+String(i+1).padStart(2,'0')+'</td><td>'+escapeHTML(d.nome)+'</td>'+
+      '<td style="text-align:center;">'+d.u1+'</td><td style="text-align:center;">'+d.u2+'</td><td style="text-align:center;font-weight:800;">'+d.fin+'</td>'+
+      '<td class="celula-obs" contenteditable="true">'+escapeHTML(d.sit)+'</td></tr>').join('')+
+    '</tbody></table>'+
+    '<p style="font-size:.85rem;margin:8px 0 0;">Total de estudantes: '+dados.length+'</p>'+
+    '<div style="margin-top:42px;text-align:center;font-size:.9rem;"><div style="border-top:1px solid #000;width:300px;margin:0 auto 4px;"></div>'+escapeHTML(professor)+'<br>Professor(a)</div>'+
+    '</div>';
+  abrirModal('Relatório de médias — '+turma.nome,
+    '<p class="no-print" style="font-size:.85rem;color:var(--ink-suave);margin:0 0 6px;">Você pode digitar na coluna <strong>Observação</strong> antes de imprimir, ou deixá-la em branco para preencher à mão. '+
+    (regraU2?'<br>'+escapeHTML(regraU2.replace(/·\s*alterar\s*$/,'').trim()):'')+'</p>'+
+    '<div class="no-print" style="margin:0 0 14px;"><button type="button" class="botao botao-primario" id="btn-imprimir-medias">🖨 Imprimir / salvar em PDF</button></div>'+
+    '<div class="rel-duplas-doc" id="previa-relatorio-medias">'+doc+'</div>');
+  document.getElementById('btn-imprimir-medias').addEventListener('click', ()=>{
+    let area = document.getElementById('impressao-medias');
+    if (!area){ area = document.createElement('div'); area.id = 'impressao-medias'; document.body.appendChild(area); }
+    area.innerHTML = document.getElementById('previa-relatorio-medias').innerHTML;
+    area.querySelectorAll('[contenteditable]').forEach(el=>el.removeAttribute('contenteditable'));
+    document.body.classList.add('imprimindo-medias');
+    window.print();
+  });
+}
+
 /* ===== INICIALIZAÇÃO / ROTEAMENTO ===== */
 async function iniciar(){
   const params = new URLSearchParams(location.search);
@@ -7305,6 +7371,7 @@ document.getElementById('btn-modulo-notas').addEventListener('click', abrirTelaN
 document.getElementById('btn-voltar-painel-notas').addEventListener('click', ()=>{ mostrarTela('tela-professor-painel'); });
 document.getElementById('select-turma-notas').addEventListener('change', (e)=>{ renderizarTabelaNotas(Number(e.target.value)); });
 document.getElementById('btn-imprimir-notas').addEventListener('click', imprimirNotasTurma);
+document.getElementById('btn-relatorio-medias').addEventListener('click', gerarRelatorioMediasTurma);
 document.getElementById('btn-modulo-admin').addEventListener('click', abrirTelaAdminProfessores);
 document.getElementById('btn-voltar-painel-admin').addEventListener('click', ()=>{ mostrarTela('tela-professor-painel'); });
 document.getElementById('admin-btn-cadastrar').addEventListener('click', cadastrarProfessorAdmin);
