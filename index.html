@@ -127,6 +127,9 @@ footer{margin-top:36px;font-size:.8rem;color:var(--ink-suave);text-align:center;
 .stat-card{background:var(--papel);border:1.5px solid var(--ink);border-radius:10px;padding:18px;text-align:left;font-family:var(--font-display);cursor:pointer;}
 .stat-card:hover{background:#F0EDE4;}
 .stat-card-info{cursor:default;}
+.celula-nao-somada{text-decoration:line-through;color:var(--ink-suave);}
+.th-feira{background:#FBF3E6;}
+.regra-u2{margin-top:10px;padding:8px 12px;border-left:4px solid var(--folder-escuro);background:#FBF3E6;border-radius:6px;font-size:.85rem;}
 /* ---- entrega de texto (pesquisa) ---- */
 .textarea-entrega{width:100%;min-height:55vh;padding:16px;border:1.5px solid var(--ink);border-radius:10px;font-size:1rem;line-height:1.6;font-family:var(--font-display);background:#fff;color:var(--ink);resize:vertical;box-sizing:border-box;}
 .textarea-entrega:focus-visible{outline:3px solid var(--folder-escuro);outline-offset:1px;}
@@ -1977,6 +1980,21 @@ async function contarRespostasNoBanco(codigo){
 }
 /* Quando o valor (nota máxima) de uma atividade muda, recalcula e regrava a nota de quem já respondeu,
    em todas as turmas onde essa atividade foi aplicada — mantém proporção acertos/total. */
+async function salvarNotaFeira(turmaKey, chaveAluno, valor){
+  await db.ref('turmas/'+turmaKey+'/feiraNota/'+chaveAluno).set(valor);
+}
+async function buscarConfigMediaTurma(turmaKey){
+  return (await db.ref('turmas/'+turmaKey+'/configMedia').once('value')).val() || {};
+}
+async function definirSomarAtividadesU2(turmaKey, valor){
+  await db.ref('turmas/'+turmaKey+'/configMedia/somarAtividadesU2').set(valor);
+}
+/* 2ª Unidade = FEIRA + (exercícios da 2ª Unidade, somente se o professor confirmou que serão somados) */
+function calcularMediaU2(feiraValor, ativU2, somarAtividades){
+  const temFeira = feiraValor!=null && feiraValor!=='';
+  const usaAtiv = somarAtividades===true && ativU2.temAlguma;
+  return {soma:(temFeira?(parseFloat(feiraValor)||0):0) + (usaAtiv?ativU2.soma:0), temAlguma: temFeira || usaAtiv};
+}
 async function salvarNotaCursoExtra(turmaKey, chaveAluno, valor){
   await db.ref('turmas/'+turmaKey+'/cursoExtra/'+chaveAluno).set(valor);
 }
@@ -2379,7 +2397,12 @@ async function mostrarMediaFinal(){
     return {soma, temAlguma};
   }
   const u1Base = await calcularUnidade('1');
-  const u2 = await calcularUnidade('2');
+  const ativU2Aluno = await calcularUnidade('2');
+  const [feiraAluno, configMediaAluno] = await Promise.all([
+    db.ref('turmas/'+turmaKey+'/feiraNota/'+chave).once('value').then(s=>s.val()),
+    buscarConfigMediaTurma(turmaKey)
+  ]);
+  const u2 = calcularMediaU2(feiraAluno, ativU2Aluno, configMediaAluno.somarAtividadesU2);
   const cursoSnap = await db.ref('turmas/'+turmaKey+'/cursoExtra/'+chave).once('value');
   const cursoValor = cursoSnap.val();
   const temCurso = cursoValor!=null && cursoValor!=='';
@@ -4246,28 +4269,45 @@ async function abrirTelaNotas(){
   mostrarTela('tela-professor-notas');
   await renderizarTabelaNotas(0);
 }
-function atualizarTotalLinhaNotas(inputCurso){
-  const linha = inputCurso.closest('tr');
-  let total = 0, temNota = false;
-  let totalU1 = 0, temNotaU1 = false;
-  linha.querySelectorAll('.celula-ativ-nota').forEach(celula=>{
-    const texto = celula.textContent.trim();
-    if (texto !== '—' && texto !== ''){
-      const v = parseFloat(texto);
-      if (!isNaN(v)){
-        total += v; temNota = true;
-        if (celula.classList.contains('celula-ativ-u1')){ totalU1 += v; temNotaU1 = true; }
-      }
-    }
-  });
-  const v = parseFloat(inputCurso.value.replace(',','.'));
-  if (!isNaN(v)){ total += v; temNota = true; totalU1 += v; temNotaU1 = true; }
-  const celulaTotal = linha.querySelector('.celula-total-notas');
-  if (celulaTotal) celulaTotal.innerHTML = '<strong>'+(temNota ? (Math.round(total*100)/100) : '—')+'</strong>';
-  const celulaU1Valor = linha.querySelector('.celula-media-u1 .valor-media-unidade');
-  if (celulaU1Valor) celulaU1Valor.innerHTML = temNotaU1 ? '<strong>'+(Math.round(totalU1*100)/100)+'</strong>' : '<span style="color:var(--ink-suave);">—</span>';
-  const celulaFinal = linha.querySelector('.celula-media-final');
-  if (celulaFinal) celulaFinal.innerHTML = temNota ? '<strong>'+formatarNotaMedia(calcularMediaFinal(totalU1, parseFloat(celulaFinal.dataset.somaU2)||0))+'</strong>' : '<strong><span style="color:var(--ink-suave);">—</span></strong>';
+function atualizarTotalLinhaNotas(inputAlterado){
+  const linha = inputAlterado.closest('tr');
+  const num = v=>{ const n = parseFloat(String(v||'').replace(',','.')); return isNaN(n) ? null : n; };
+  const curso = num((linha.querySelector('.input-nota-curso-extra')||{}).value);
+  const feira = num((linha.querySelector('.input-nota-feira')||{}).value);
+  const u1base = parseFloat(linha.dataset.u1base)||0, temU1 = linha.dataset.temu1==='1';
+  const u2ativ = parseFloat(linha.dataset.u2ativ)||0, temU2ativ = linha.dataset.temu2ativ==='1', somar = linha.dataset.somarU2==='1';
+  const u1 = {soma:u1base+(curso||0), tem: temU1 || curso!=null};
+  const u2 = {soma:(feira||0)+(somar&&temU2ativ?u2ativ:0), tem: feira!=null || (somar&&temU2ativ)};
+  const fmt = v=>'<strong>'+(Math.round(v*100)/100)+'</strong>';
+  const vazio = '<span style="color:var(--ink-suave);">—</span>';
+  const cTotal = linha.querySelector('.celula-total-notas');
+  if (cTotal) cTotal.innerHTML = (u1.tem||u2.tem) ? fmt(u1.soma+u2.soma) : '<strong>—</strong>';
+  const c1 = linha.querySelector('.celula-media-u1 .valor-media-unidade');
+  if (c1) c1.innerHTML = u1.tem ? fmt(u1.soma) : vazio;
+  const c2 = linha.querySelector('.celula-media-u2 .valor-media-unidade');
+  if (c2) c2.innerHTML = u2.tem ? fmt(u2.soma) : vazio;
+  const cF = linha.querySelector('.celula-media-final');
+  if (cF){ cF.dataset.somaU2 = u2.soma; cF.innerHTML = (u1.tem||u2.tem) ? '<strong>'+formatarNotaMedia(calcularMediaFinal(u1.soma,u2.soma))+'</strong>' : '<strong>'+vazio+'</strong>'; }
+}
+function perguntarSomarAtividadesU2(turma, turmaKey, ativU2ComNota, idx, atual){
+  const lista = ativU2ComNota.length
+    ? '<ul style="margin:6px 0 14px 18px;">'+ativU2ComNota.map(x=>'<li><strong>Ativ. '+x.a.numero+'</strong> — '+escapeHTML(x.a.titulo)+' (valor '+x.a.valorTotal+') · '+x.n+' aluno(s) com nota</li>').join('')+'</ul>'
+    : '<p class="vazio-msg">No momento não há notas de exercícios da 2ª Unidade nesta turma.</p>';
+  abrirModal('Notas de exercícios da 2ª Unidade — '+turma.nome,
+    '<p style="margin:0 0 8px;">A média da 2ª Unidade passou a ser a <strong>nota da Feira</strong>. Encontrei notas de exercícios lançados na 2ª Unidade desta turma:</p>'+lista+
+    '<p style="margin:0 0 14px;font-weight:800;">Deseja considerar esses exercícios e somá-los à nota da Feira na média da 2ª Unidade?</p>'+
+    (atual!==undefined?'<p style="font-size:.85rem;color:var(--ink-suave);margin:0 0 12px;">Escolha atual: '+(atual?'somando os exercícios':'somente a Feira')+'.</p>':'')+
+    '<div style="display:flex;gap:10px;flex-wrap:wrap;">'+
+    '<button type="button" class="botao botao-primario" id="btn-u2-somar">Sim, somar à Feira</button>'+
+    '<button type="button" class="botao botao-secundario" id="btn-u2-so-feira">Não, considerar só a Feira</button></div>'+
+    '<p style="font-size:.8rem;color:var(--ink-suave);margin:12px 0 0;">A escolha vale para esta turma, aparece no módulo Notas e na tela de média do aluno, e pode ser alterada depois pelo link "alterar".</p>');
+  const decidir = async (valor)=>{
+    await definirSomarAtividadesU2(turmaKey, valor);
+    fecharModal();
+    await renderizarTabelaNotas(idx);
+  };
+  document.getElementById('btn-u2-somar').addEventListener('click', ()=>decidir(true));
+  document.getElementById('btn-u2-so-feira').addEventListener('click', ()=>decidir(false));
 }
 function celulaMediaUnidade(unidade, mediaValor, temNotaUnidade, turmaLiberada, chaveAluno, individualLiberado){
   const valorTxt = temNotaUnidade ? (Math.round(mediaValor*100)/100) : '—';
@@ -4304,6 +4344,7 @@ async function renderizarTabelaNotas(idx){
 
   legenda.innerHTML = atividadesDaTurma.map(a=>'<div class="stat-mini">Ativ. '+a.numero+' = '+escapeHTML(a.titulo)+' — valor '+a.valorTotal+' — '+(a.unidade==='2'?'2ª':'1ª')+' Unidade ('+a.codigo+')</div>').join('')+
     (atividadesDaTurma.length ? '<button type="button" class="botao-texto" id="btn-recalcular-notas-turma" style="margin-top:6px;display:block;">Recalcular todas as notas desta turma com os valores atuais</button>' : '')+
+    '<div class="regra-u2" id="regra-u2-turma"></div>'+
     '<div style="margin-top:10px;">'+
     '<button type="button" class="botao botao-secundario botao-pequeno" id="btn-liberar-media-turma-1" style="margin-right:8px;">'+(mediaLiberada['1']?'Bloquear':'Liberar')+' média da 1ª Unidade pra toda a turma</button>'+
     '<button type="button" class="botao botao-secundario botao-pequeno" id="btn-liberar-media-turma-2">'+(mediaLiberada['2']?'Bloquear':'Liberar')+' média da 2ª Unidade pra toda a turma</button>'+
@@ -4319,6 +4360,9 @@ async function renderizarTabelaNotas(idx){
   }
   const cursoExtraSnap = await db.ref('turmas/'+turmaKey+'/cursoExtra').once('value');
   const cursoExtraDados = cursoExtraSnap.val() || {};
+  const feiraDados = (await db.ref('turmas/'+turmaKey+'/feiraNota').once('value')).val() || {};
+  const configMedia = await buscarConfigMediaTurma(turmaKey);
+  const somarAtivU2 = configMedia.somarAtividadesU2; // true | false | undefined (ainda não perguntado)
   const visualizacoes = (await db.ref('turmas/'+turmaKey+'/visualizacoesMedia').once('value')).val() || {};
 
   const atividadesUnidade1 = atividadesDaTurma.filter(a=>(a.unidade||'1')==='1');
@@ -4330,14 +4374,16 @@ async function renderizarTabelaNotas(idx){
     let total = 0, temNota = false;
     const celulas = atividadesDaTurma.map(ativ=>{
       const nota = notasPorAtividade[ativ.codigo][chave];
-      const classeUnidade = (ativ.unidade||'1')==='2' ? 'celula-ativ-nota celula-ativ-u2' : 'celula-ativ-nota celula-ativ-u1';
-      if (nota!=null && nota!==''){ total += parseFloat(nota)||0; temNota = true; return '<td class="'+classeUnidade+'">'+escapeHTML(String(nota))+'</td>'; }
+      const ehU2 = (ativ.unidade||'1')==='2';
+      const classeUnidade = ehU2 ? 'celula-ativ-nota celula-ativ-u2'+(somarAtivU2===true?'':' celula-nao-somada') : 'celula-ativ-nota celula-ativ-u1';
+      if (nota!=null && nota!==''){ total += parseFloat(nota)||0; temNota = true; return '<td class="'+classeUnidade+'"'+(ehU2&&somarAtivU2!==true?' title="Exercício da 2ª Unidade — NÃO está sendo somado (a 2ª Unidade considera só a Feira)"':'')+'>'+escapeHTML(String(nota))+'</td>'; }
       return '<td class="'+classeUnidade+'" style="color:var(--ink-suave);">—</td>';
     }).join('');
     const cursoValor = cursoExtraDados[chave];
     if (cursoValor!=null && cursoValor!==''){ total += parseFloat(cursoValor)||0; temNota = true; }
     const celulaCurso = '<td><input type="text" inputmode="decimal" class="input-nota-curso-extra" data-chave-aluno="'+chave+'" value="'+(cursoValor!=null?escapeHTML(String(cursoValor)):'')+'" placeholder="—" style="width:70px;" '+(inabilitado?'disabled title="Aluno abandonou — lançamento bloqueado"':'')+'></td>';
-    const totalTxt = temNota ? (Math.round(total*100)/100) : '—';
+    const feiraValor = feiraDados[chave];
+    const celulaFeira = '<td><input type="text" inputmode="decimal" class="input-nota-feira" data-chave-aluno="'+chave+'" value="'+(feiraValor!=null?escapeHTML(String(feiraValor)):'')+'" placeholder="—" style="width:70px;" '+(inabilitado?'disabled title="Aluno abandonou — lançamento bloqueado"':'')+'></td>';
     const nomeCelula = escapeHTML(nome)+(inabilitado?' <span class="badge-pendente" style="background:var(--vermelho);font-size:.6rem;">Abandonou</span>':'')+(infrequente?' <span class="badge-pendente" style="background:var(--folder-escuro);font-size:.6rem;">Infrequente</span>':'');
 
     function somaUnidade(lista){
@@ -4349,13 +4395,15 @@ async function renderizarTabelaNotas(idx){
       return {soma, temAlguma};
     }
     const u1Base = somaUnidade(atividadesUnidade1);
-    const u2 = somaUnidade(atividadesUnidade2);
+    const ativU2 = somaUnidade(atividadesUnidade2);
+    const u2 = calcularMediaU2(feiraValor, ativU2, somarAtivU2);
     const temCurso = cursoValor!=null && cursoValor!=='';
     const u1 = {soma: u1Base.soma + (temCurso?(parseFloat(cursoValor)||0):0), temAlguma: u1Base.temAlguma || temCurso};
     const celulaU1 = celulaMediaUnidade('1', u1.soma, u1.temAlguma, !!mediaLiberada['1'], chave, !!(mediaLiberadaIndiv['1']&&mediaLiberadaIndiv['1'][chave]));
     const celulaU2 = celulaMediaUnidade('2', u2.soma, u2.temAlguma, !!mediaLiberada['2'], chave, !!(mediaLiberadaIndiv['2']&&mediaLiberadaIndiv['2'][chave]));
 
     const temFinal = u1.temAlguma || u2.temAlguma;
+    const totalTxt = temFinal ? (Math.round((u1.soma+u2.soma)*100)/100) : '—';
     const celulaFinal = '<td class="celula-media-final" data-soma-u2="'+u2.soma+'"><strong>'+(temFinal?formatarNotaMedia(calcularMediaFinal(u1.soma,u2.soma)):'<span style="color:var(--ink-suave);">—</span>')+'</strong></td>';
     const vis = visualizacoes[chave];
     const celulaVis = '<td><button type="button" class="num-clicavel" data-ver-visualizacao="'+escapeHTML(chave)+'" data-nome-aluno="'+escapeHTML(nome)+'" style="text-decoration:none;text-align:left;">'+
@@ -4365,7 +4413,7 @@ async function renderizarTabelaNotas(idx){
               '<br><span style="font-size:.66rem;color:var(--ink-suave);font-weight:600;">'+(vis.vezes||1)+'x · '+dataHoraAdmin(vis.ultimaVez)+'</span>'
            : '<span class="chip-visto chip-nao-visto">Não abriu</span>')+
       '</button></td>';
-    return '<tr'+(inabilitado?' style="opacity:.6;"':'')+'><td>'+nomeCelula+'</td>'+celulas+celulaCurso+'<td class="celula-total-notas"><strong>'+totalTxt+'</strong></td>'+celulaU1+celulaU2+celulaFinal+celulaVis+'</tr>';
+    return '<tr data-u1base="'+u1Base.soma+'" data-temu1="'+(u1Base.temAlguma?1:0)+'" data-u2ativ="'+ativU2.soma+'" data-temu2ativ="'+(ativU2.temAlguma?1:0)+'" data-somar-u2="'+(somarAtivU2===true?1:0)+'"'+(inabilitado?' style="opacity:.6;"':'')+'><td>'+nomeCelula+'</td>'+celulas+celulaCurso+celulaFeira+'<td class="celula-total-notas"><strong>'+totalTxt+'</strong></td>'+celulaU1+celulaU2+celulaFinal+celulaVis+'</tr>';
   }).join('');
 
   const ativosVis = alunos.filter(a=>!a.inabilitado);
@@ -4383,7 +4431,7 @@ async function renderizarTabelaNotas(idx){
     '<button type="button" class="stat-card" data-resumo-vis="nunca"><span class="stat-num">'+grupoVis.nunca.length+'</span><span class="stat-label">nunca abriram a média</span></button>'+
     '</div>';
 
-  container.innerHTML = resumoVis + '<div class="admin-tabela-wrap"><table class="tabela-alunos"><thead><tr><th>Nome</th>'+cabecalho+'<th title="Nota extra que você mesmo lança — não vem de nenhuma atividade, o aluno não vê">Curso</th><th>Total</th><th title="Soma das atividades da 1ª Unidade + Curso">Média 1ª Unidade</th><th title="Soma das atividades da 2ª Unidade">Média 2ª Unidade</th><th title="(1ª Unidade + 2ª Unidade) ÷ 2">Média Final</th><th title="Registra quando o aluno abriu a tela da média e quais unidades estavam liberadas">Viu a média</th></tr></thead><tbody>'+linhas+'</tbody></table></div>';
+  container.innerHTML = resumoVis + '<div class="admin-tabela-wrap"><table class="tabela-alunos"><thead><tr><th>Nome</th>'+cabecalho+'<th title="Nota extra que você mesmo lança — não vem de nenhuma atividade, o aluno não vê">Curso</th><th class="th-feira" title="Nota da Feira — soma na 2ª Unidade">Feira</th><th title="Média 1ª Unidade + Média 2ª Unidade">Total</th><th title="Soma das atividades da 1ª Unidade + Curso">Média 1ª Unidade</th><th title="'+(somarAtivU2===true?'Feira + exercícios da 2ª Unidade':'Feira (exercícios da 2ª Unidade não somados)')+'">Média 2ª Unidade</th><th title="(1ª Unidade + 2ª Unidade) ÷ 2">Média Final</th><th title="Registra quando o aluno abriu a tela da média e quais unidades estavam liberadas">Viu a média</th></tr></thead><tbody>'+linhas+'</tbody></table></div>';
   const rotulosVis = {u1:'Viram a média da 1ª Unidade', u2:'Viram a média da 2ª Unidade', fin:'Viram a média final', nunca:'Nunca abriram a tela da média'};
   container.querySelectorAll('[data-resumo-vis]').forEach(b=>b.addEventListener('click', ()=>{
     const k = b.dataset.resumoVis;
@@ -4411,6 +4459,27 @@ async function renderizarTabelaNotas(idx){
       '</tbody></table>' : '<p class="vazio-msg">Este aluno ainda não abriu a tela da média.</p>';
     abrirModal(nomeAluno+' — visualização da média', html);
   }));
+  document.querySelectorAll('.input-nota-feira').forEach(inp=>{
+    inp.addEventListener('change', async (e)=>{
+      const val = e.target.value.trim().replace(',','.');
+      if (val!=='' && isNaN(parseFloat(val))){ e.target.style.borderColor='var(--vermelho)'; return; }
+      e.target.style.borderColor='';
+      await salvarNotaFeira(turmaKey, e.target.dataset.chaveAluno, val===''?null:val);
+      atualizarTotalLinhaNotas(e.target);
+    });
+  });
+  // Regra da 2ª Unidade e pergunta sobre os exercícios da 2ª Unidade
+  const ativU2ComNota = atividadesUnidade2.map(a=>({a, n:Object.values(notasPorAtividade[a.codigo]||{}).filter(v=>v!=null&&v!=='').length})).filter(x=>x.n>0);
+  const regraEl = document.getElementById('regra-u2-turma');
+  if (regraEl){
+    regraEl.innerHTML = '<strong>Média da 2ª Unidade:</strong> '+(somarAtivU2===true
+        ? 'Feira + exercícios da 2ª Unidade'+(ativU2ComNota.length?' ('+ativU2ComNota.map(x=>'Ativ. '+x.a.numero).join(', ')+')':'')
+        : 'somente a nota da Feira'+(ativU2ComNota.length?' — os exercícios da 2ª Unidade aparecem riscados e não são somados':''))+
+      (ativU2ComNota.length || somarAtivU2!==undefined ? ' · <button type="button" class="botao-texto" id="btn-alterar-regra-u2">alterar</button>' : '');
+    const bAlt = document.getElementById('btn-alterar-regra-u2');
+    if (bAlt) bAlt.addEventListener('click', ()=>perguntarSomarAtividadesU2(turma, turmaKey, ativU2ComNota, idx, somarAtivU2));
+  }
+  if (somarAtivU2===undefined && ativU2ComNota.length) perguntarSomarAtividadesU2(turma, turmaKey, ativU2ComNota, idx, undefined);
   document.querySelectorAll('.input-nota-curso-extra').forEach(inp=>{
     inp.addEventListener('change', async (e)=>{
       const val = e.target.value.trim().replace(',','.');
@@ -4482,7 +4551,7 @@ function imprimirNotasTurma(){
   if (!tabelaAtual) return;
   const clone = tabelaAtual.cloneNode(true);
   clone.classList.add('tabela-notas-impressao');
-  clone.querySelectorAll('.input-nota-curso-extra').forEach(inp=>{
+  clone.querySelectorAll('.input-nota-curso-extra, .input-nota-feira').forEach(inp=>{
     const span = document.createElement('span');
     span.textContent = inp.value || '—';
     inp.replaceWith(span);
